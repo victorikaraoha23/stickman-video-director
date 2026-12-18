@@ -289,8 +289,14 @@ const review = {
     observations: [{ time: 0, detail: `Baseline comparison against ${refId}`, evidence_ids: [refId] }]
   })),
   shots: project.shots.map((s, i) => ({
+    id: s.id,
     shot: s.shot,
-    checks: Object.fromEntries(styleChecks.map(c => [c, 'pass'])),
+    start: s.start,
+    end: s.end,
+    checks: Object.fromEntries(styleChecks.map(c => {
+      const checkObj = s.checks?.[c];
+      return [c, checkObj ? { ...checkObj } : { status: 'pass' }];
+    })),
   })),
   blocking_issues: [],
   video_sha256: hashFile(previewMp4),
