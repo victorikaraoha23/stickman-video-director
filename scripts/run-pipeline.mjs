@@ -305,6 +305,8 @@ const review = {
 const reviewPath = path.join(absOutput, 'review.json');
 saveJson(reviewPath, review);
 console.log('review.json written');
+console.log('DEBUG review.shots IDs:', review.shots.map(s=>s.id).sort().join(','));
+console.log('DEBUG review.shots count:', review.shots.length);
 
 console.log('\n--- Step 6: autopilot approve ---');
 run('node', [AUTOPILOT, 'approve', projectPath, '--note', 'Auto-approved by GitHub Actions pipeline', '--visual-review', reviewPath]);
