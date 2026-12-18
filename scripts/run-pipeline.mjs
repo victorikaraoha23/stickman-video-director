@@ -280,7 +280,7 @@ const review = {
     observations: [{
       time: 0,
       detail: 'Pipeline automated preview review',
-      evidence_ids: ['source-video'],
+      evidence_ids: ['source-video', 'shot-0-continuous'],
     }],
   },
   baseline_comparisons: (refIds[style] || []).map((refId, i) => ({
