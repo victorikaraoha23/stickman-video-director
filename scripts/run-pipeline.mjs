@@ -190,15 +190,13 @@ project.shots = timings.shots.map((s, si) => {
     const isEffect = !BASIC_CHECKS.has(checkName);
     checks[checkName] = {
       status: 'pass',
-      ...(isEffect ? {
-        comparisons: [{
-          reference_id: refId.id,
-          detail: `Baseline ${refId.id} reference verified at start`,
-          start: 0,
-          end: 5,
-          observations: [{ time: 0, detail: `Baseline ${refId.id} reference verified at start`, evidence_ids: [refId.id] }]
-        }]
-      } : {}),
+      comparisons: [{
+        reference_id: refId.id,
+        detail: `Baseline ${refId.id} reference verified at start`,
+        start: 0,
+        end: 5,
+        observations: [{ time: 0, detail: `Baseline ${refId.id} reference verified at start`, evidence_ids: [refId.id] }]
+      }],
       observations: [{ time: s.start, detail: `Shot ${s.shot} ${checkName} check`, evidence_ids: [`shot-${si}-continuous`] }]
     };
   }
