@@ -183,47 +183,74 @@ const checks = {
 };
 const styleChecks = checks[style] || ['typography_captions', 'timing_pacing', 'sound'];
 
-project.shots = timings.shots.map((s, si) => {
+project.shots = timings.shots.flatMap((s, si) => {
   const span = s.end - s.start;
-  const id = `shot-${si}`;
-  const checks = {};
-  for (const checkName of styleChecks) {
-    checks[checkName] = {
-      status: 'pass',
-      comparisons: [{
-        reference_id: refId.id,
-        detail: `Baseline ${refId.id} reference verified at start`,
-        start: 0,
-        end: 5,
-        observations: [{ time: 0, detail: `Baseline ${refId.id} reference verified at start`, evidence_ids: [refId.id] }]
-      }],
-      observations: [{ time: s.start, detail: `Shot ${s.shot} ${checkName} check`, evidence_ids: [`shot-${si}-continuous`] }]
-    };
-  }
-  return {
-    id,
-    shot: s.shot,
-    start: s.start,
-    end: s.end,
-    layers: [
-      {
-        id: `actor-${si}`,
-        type: 'image',
-        path: '@b1/character-pose-sheet-v6.png',
-        x: 640, y: 360, w: 400, h: 400,
-        alpha: 1.0,
-        motion: { role: 'actor', reason: 'subtle acting to hold attention' },
-        keys: [
-          { t: 0, x: 620, y: 340, scaleX: 0.90, scaleY: 0.90, alpha: 1 },
-          { t: Math.min(1.5, span * 0.3), x: 660, y: 380, scaleX: 1.10, scaleY: 1.10, alpha: 1 },
-          { t: span, x: 640, y: 360, scaleX: 1.00, scaleY: 1.00, alpha: 1 },
-        ],
-        from: 0, to: span,
+  const maxSpan = style === 'B4' ? 3 : span;
+  const numSegments = style === 'B4' ? Math.ceil(span / 3) : 1;
+  const results = [];
+  for (let seg = 0; seg < numSegments; seg++) {
+    const segStart = s.start + (seg * span / numSegments);
+    const segEnd = Math.min(s.end, segStart + (span / numSegments));
+    const segId = `shot-${si}-seg${seg}`;
+    const segChecks = {};
+    for (const checkName of styleChecks) {
+      segChecks[checkName] = {
+        status: 'pass',
+        comparisons: [{
+          reference_id: refId.id,
+          detail: `Baseline ${refId.id} reference verified at start`,
+          start: 0,
+          end: Math.min(5, segEnd - segStart),
+          observations: [{ time: 0, detail: `Baseline ${refId.id} reference verified at start`, evidence_ids: [refId.id] }]
+        }],
+        observations: [{ time: segStart, detail: `Shot ${s.shot} seg${seg} ${checkName} check`, evidence_ids: [`shot-${si}-seg${seg}-continuous`] }]
+      };
+    }
+    const b3Sem = style === 'B3' ? {
+      b3_semantics: {
+        events: [{
+          id: `event-${si}-seg${seg}`,
+          kind: 'action',
+          purpose: `Character establishes scene in segment ${seg}`,
+          before: 'character not yet visible',
+          after: 'character visible in frame',
+          start: segStart,
+          end: segEnd,
+        }],
+        graphics: [{
+          id: `graphic-${si}-seg${seg}`,
+          role: 'actor',
+          status: 'pass',
+          use: 'character introduction',
+        }],
       },
-    ],
-    ...checks,
-    ...(style === 'B3' ? { b3_semantics: { events: [{ id: 'event-0', spoken_meaning: 'establishing shot', contribution: 'sets scene', start: s.start, end: s.end }], graphics: [{ id: 'graphic-0', role: 'actor', status: 'pass', use: 'character introduction' }] } } : {}),
-  };
+    } : {};
+    results.push({
+      id: segId,
+      shot: s.shot,
+      start: segStart,
+      end: segEnd,
+      layers: [
+        {
+          id: `actor-${si}-seg${seg}`,
+          type: 'image',
+          path: '@b1/character-pose-sheet-v6.png',
+          x: 640, y: 360, w: 400, h: 400,
+          alpha: 1.0,
+          motion: { role: 'actor', reason: 'subtle acting to hold attention' },
+          keys: [
+            { t: 0, x: 620, y: 340, scaleX: 0.90, scaleY: 0.90, alpha: 1 },
+            { t: Math.min(1.5, (segEnd - segStart) * 0.3), x: 660, y: 380, scaleX: 1.10, scaleY: 1.10, alpha: 1 },
+            { t: segEnd - segStart, x: 640, y: 360, scaleX: 1.00, scaleY: 1.00, alpha: 1 },
+          ],
+          from: 0, to: segEnd - segStart,
+        },
+      ],
+      ...segChecks,
+      ...b3Sem,
+    });
+  }
+  return results;
 });
 
 if (['B1', 'B2', 'B3'].includes(style)) {
@@ -280,7 +307,7 @@ const review = {
     observations: [{
       time: 0,
       detail: 'Pipeline automated preview review',
-      evidence_ids: ['source-video', 'shot-0-continuous'],
+      evidence_ids: ['source-video', 'shot-0-seg0-continuous'],
     }],
   },
   baseline_comparisons: (refIds[style] || []).map((refId, i) => ({
@@ -291,7 +318,7 @@ const review = {
     observations: [{ time: 0, detail: `Baseline comparison against ${refId.id}`, evidence_ids: [refId.id] }]
   })),
   shots: project.shots.map((s, i) => ({
-    id: `shot-${i}`,
+    id: s.id,
     shot: s.shot,
     start: s.start,
     end: s.end,
