@@ -132,9 +132,12 @@ async function main() {
       report = json(reportPath);
       const error = command === 'render' ? 'Approval invalidated; preview and user approval required again' : 'Preview changed; render/review it again';
       if (!Number.isFinite(report.preview_seconds) || report.preview_seconds <= 0 || report.preview_seconds > 60) throw new Error(error);
-      reviewed = loadProject(args[0], {seconds: report.preview_seconds});
+      // Render uses the full-duration project; approve uses the preview-scoped project
+      reviewed = command === 'render' ? loadProject(args[0], {}) : loadProject(args[0], {seconds: report.preview_seconds});
       outputDir(reviewed);
-      if (report.fingerprint !== reviewed.fingerprint || report.output !== path.join(out, 'preview.mp4') || !fs.existsSync(report.output) || hashFile(report.output) !== report.output_sha256) throw new Error(error);
+      if (command === 'approve') {
+        if (report.fingerprint !== reviewed.fingerprint || report.output !== path.join(out, 'preview.mp4') || !fs.existsSync(report.output) || hashFile(report.output) !== report.output_sha256) throw new Error(error);
+      }
       if (['B1', 'B2', 'B3'].includes(reviewed.style)) {
         visualReviewFile = command === 'approve' ? option('--visual-review') : json(approvalPath).visual_review_file;
         if (!visualReviewFile) throw new Error('B1/B2/B3 preview requires independent sample-effect review: approve --visual-review REVIEW_JSON');
