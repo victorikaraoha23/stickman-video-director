@@ -194,7 +194,7 @@ project.shots = timings.shots.map((s, si) => {
         comparisons: [{
           reference_id: refId,
           start: 0,
-          end: Math.min(report.preview_seconds || 20, 5),
+          end: 5,
           observations: [{ time: 0, detail: `Comparison against ${refId}`, evidence_ids: [refId] }]
         }]
       } : {}),
