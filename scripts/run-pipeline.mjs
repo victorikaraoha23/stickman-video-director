@@ -220,8 +220,8 @@ project.shots = timings.shots.flatMap((s, si) => {
           layer_ids: [`actor-${si}-seg${seg}`],
         }],
         graphics: [{
-          id: `graphic-${si}-seg${seg}`,
-          role: 'actor',
+          id: `actor-${si}-seg${seg}`,
+          role: 'decoration',
           status: 'pass',
           use: 'character introduction',
         }],
