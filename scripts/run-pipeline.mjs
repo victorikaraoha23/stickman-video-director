@@ -217,13 +217,13 @@ project.shots = timings.shots.flatMap((s, si) => {
           start: segStart,
           end: segEnd,
           cue_index: seg,
+          layer_ids: [`actor-${si}-seg${seg}`],
         }],
         graphics: [{
           id: `graphic-${si}-seg${seg}`,
           role: 'actor',
           status: 'pass',
           use: 'character introduction',
-          layer_ids: [`actor-${si}-seg${seg}`],
         }],
       },
     } : {};
