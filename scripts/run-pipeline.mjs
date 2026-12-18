@@ -171,6 +171,7 @@ const refIds = {
   B1: [{ id: 'b1-ryan-v4' }],
   B2: [{ id: 'b2-colorful-sleep' }, { id: 'b2-colorful-phone-weather' }],
   B3: [{ id: 'b3-tv-night-signal' }, { id: 'b3-tv-dog' }],
+  B4: [{ id: 'b4-survival-dispatcher' }],
 };
 
 const refId = refIds[style]?.[0];
@@ -222,6 +223,7 @@ project.shots = timings.shots.map((s, si) => {
       },
     ],
     ...checks,
+    ...(style === 'B3' ? { b3_semantics: {} } : {}),
   };
 });
 
