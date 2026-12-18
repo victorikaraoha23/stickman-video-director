@@ -216,7 +216,7 @@ project.shots = timings.shots.flatMap((s, si) => {
           after: 'character visible in frame',
           start: s.start,
           end: s.end,
-          cue_index: seg,
+          cue_index: captions.findIndex(c => c.start < s.end && c.end > s.start),
           layer_ids: [`actor-${si}-seg${seg}`],
         }],
         graphics: [{
