@@ -192,10 +192,10 @@ project.shots = timings.shots.map((s, si) => {
       status: 'pass',
       ...(isEffect ? {
         comparisons: [{
-          reference_id: refId,
+          reference_id: refId.id,
           start: 0,
           end: 5,
-          observations: [{ time: 0, detail: `Comparison against ${refId}`, evidence_ids: [refId] }]
+          observations: [{ time: 0, detail: `Comparison against ${refId.id}`, evidence_ids: [refId.id] }]
         }]
       } : {}),
       observations: [{ time: s.start, detail: `Shot ${s.shot} ${checkName} check`, evidence_ids: [`shot-${si}-continuous`] }]
