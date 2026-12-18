@@ -244,7 +244,7 @@ console.log('project.json updated');
 
 // ── Step 4: autopilot preview ───────────────────────────────────────────
 console.log('\n--- Step 4: autopilot preview ---');
-run('node', [AUTOPILOT, 'preview', projectPath, '--seconds', '20', '--replace']);
+run('node', [AUTOPILOT, 'preview', projectPath, '--seconds', '100', '--replace']);
 
 const reportPath = path.join(absOutput, 'preview-report.json');
 const report = jsonFile(reportPath);
@@ -291,7 +291,7 @@ const review = {
     observations: [{ time: 0, detail: `Baseline comparison against ${refId.id}`, evidence_ids: [refId.id] }]
   })),
   shots: project.shots.map((s, i) => ({
-    id: s.id,
+    id: `shot-${i}`,
     shot: s.shot,
     start: s.start,
     end: s.end,
