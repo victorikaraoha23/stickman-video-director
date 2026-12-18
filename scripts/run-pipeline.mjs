@@ -215,7 +215,7 @@ run('node', [AUTOPILOT, 'approve', projectPath, '--note', 'Auto-approved by GitH
 
 // ── Step 7: autopilot render ────────────────────────────────────────────
 console.log('\n--- Step 7: autopilot render ---');
-run('node', [AUTOPILOT, 'render', projectPath, '--replace']);
+run('node', [AUTOPILOT, 'render', projectPath, '--replace', '--full']);
 
 const filmPath = path.join(absOutput, 'film.mp4');
 console.log(`\n=== Pipeline complete: ${filmPath} ===`);
