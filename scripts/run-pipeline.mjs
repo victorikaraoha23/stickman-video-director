@@ -193,6 +193,7 @@ project.shots = timings.shots.map((s, si) => {
       ...(isEffect ? {
         comparisons: [{
           reference_id: refId.id,
+          detail: `Baseline ${refId.id} reference verified at start`,
           start: 0,
           end: 5,
           observations: [{ time: 0, detail: `Baseline ${refId.id} reference verified at start`, evidence_ids: [refId.id] }]
