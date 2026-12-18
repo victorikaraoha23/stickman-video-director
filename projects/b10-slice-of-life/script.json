@@ -1,0 +1,16 @@
+{
+  "voice": "en-US-AriaMultilingualNeural",
+  "rate": "+0%",
+  "leadSec": 0.20,
+  "tailSec": 0.45,
+  "lines": [
+    { "shot": 1, "text": "The kitchen is dim. The stove clicks off. A plate steams in the quiet.", "caption": "The kitchen is dim. The stove clicks off." },
+    { "shot": 2, "text": "No one is filming this. No one is watching.", "caption": "No one is filming this. No one is watching." },
+    { "shot": 3, "text": "You sit. You eat. The steam rises, then disappears.", "caption": "You sit. You eat. The steam rises, then disappears." },
+    { "shot": 4, "text": "Outside, the streetlights flicker on. Inside, the fridge hums.", "caption": "Outside, the streetlights flicker on. Inside, the fridge hums." },
+    { "shot": 5, "text": "It's ordinary. It's unremarkable. It's yours.", "caption": "It's ordinary. It's unremarkable. It's yours." },
+    { "shot": 6, "text": "You don't need a reason to be here. You just are.", "caption": "You don't need a reason to be here. You just are." },
+    { "shot": 7, "text": "The day ends not with a climax, but with a plate washed, a light turned off, a breath taken in the dark.", "caption": "The day ends with a plate washed, a light turned off." },
+    { "shot": 8, "text": "Some stories don't need a point. They just need to happen.", "caption": "Some stories don't need a point. They just need to happen." }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "voice": "en-US-GuyMultilingualNeural",
+  "rate": "+0%",
+  "leadSec": 0.20,
+  "tailSec": 0.45,
+  "lines": [
+    { "shot": 1, "text": "You wake up. The house is dark. Except, the living room TV is on. Static. A faint glow.", "caption": "You wake up. The house is dark. Except, the living room TV is on." },
+    { "shot": 2, "text": "You didn't turn it on. No one else is awake.", "caption": "You didn't turn it on. No one else is awake." },
+    { "shot": 3, "text": "Most nights, nothing happens. But sometimes, in the dead air between stations, something leaks through a voice, an image, a signal from nowhere.", "caption": "Sometimes, in the dead air between stations, something leaks through." },
+    { "shot": 4, "text": "Scientists call it atmospheric noise. Engineers call it interference.", "caption": "Scientists call it atmospheric noise. Engineers call it interference." },
+    { "shot": 5, "text": "But at 3 AM, with the volume low and the lights off, it feels like a message.", "caption": "But at 3 AM, it feels like a message." },
+    { "shot": 6, "text": "Next time it happens, don't change the channel. Sit still. Listen.", "caption": "Next time it happens, don't change the channel. Sit still. Listen." },
+    { "shot": 7, "text": "The static might be trying to tell you something.", "caption": "The static might be trying to tell you something." },
+    { "shot": 8, "text": "Stay curious. Stay up late.", "caption": "Stay curious. Stay up late." }
+  ]
+}

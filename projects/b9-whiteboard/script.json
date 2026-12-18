@@ -1,0 +1,16 @@
+{
+  "voice": "en-US-JennyMultilingualNeural",
+  "rate": "+0%",
+  "leadSec": 0.20,
+  "tailSec": 0.45,
+  "lines": [
+    { "shot": 1, "text": "It starts with one line. A dot on a white page.", "caption": "It starts with one line. A dot on a white page." },
+    { "shot": 2, "text": "Then an arrow. Then a box. Then a connection.", "caption": "Then an arrow. Then a box. Then a connection." },
+    { "shot": 3, "text": "An idea doesn't arrive fully formed. It builds stroke by stroke until the diagram tells a story no single sentence could.", "caption": "An idea builds stroke by stroke until the diagram tells a story." },
+    { "shot": 4, "text": "You draw the problem. You draw the solution. You draw the path between them.", "caption": "You draw the problem. You draw the solution. You draw the path between them." },
+    { "shot": 5, "text": "Someone watches. Someone else adds a line of their own.", "caption": "Someone watches. Someone else adds a line of their own." },
+    { "shot": 6, "text": "That's how movements start. Not with a shout. With a sketch.", "caption": "That's how movements start. Not with a shout. With a sketch." },
+    { "shot": 7, "text": "Pick up the pen. Draw the first line.", "caption": "Pick up the pen. Draw the first line." },
+    { "shot": 8, "text": "Ideas are invisible until you make them visible.", "caption": "Ideas are invisible until you make them visible." }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "voice": "en-US-GuyMultilingualNeural",
+  "rate": "+0%",
+  "leadSec": 0.20,
+  "tailSec": 0.45,
+  "lines": [
+    { "shot": 1, "text": "King Midas had everything. And he wanted more.", "caption": "King Midas had everything. And he wanted more." },
+    { "shot": 2, "text": "When a god offered him one wish, Midas didn't ask for wisdom, or peace, or love.", "caption": "Midas didn't ask for wisdom, or peace, or love." },
+    { "shot": 3, "text": "He asked that everything he touch turn to gold.", "caption": "He asked that everything he touch turn to gold." },
+    { "shot": 4, "text": "The wish was granted. He touched a stone gold. A flower gold. A slice of bread gold.", "caption": "He touched a stone gold. A flower gold. A slice of bread gold." },
+    { "shot": 5, "text": "His daughter's hand gold. The banquet before him was a feast he could not eat.", "caption": "His daughter's hand turned to gold. The feast he could not eat." },
+    { "shot": 6, "text": "The embrace he longed for was cold metal in his arms.", "caption": "The embrace he longed for was cold metal in his arms." },
+    { "shot": 7, "text": "He begged the god to take it back. To wash the curse away in a river.", "caption": "He begged the god to take it back." },
+    { "shot": 8, "text": "Some powers aren't gifts. They're warnings.", "caption": "Some powers aren't gifts. They're warnings." },
+    { "shot": 9, "text": "Be careful what you touch. Some things lose their value when they become too easy to hold.", "caption": "Be careful what you touch." }
+  ]
+}

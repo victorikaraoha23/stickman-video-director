@@ -1,0 +1,16 @@
+{
+  "voice": "en-US-GuyMultilingualNeural",
+  "rate": "+0%",
+  "leadSec": 0.20,
+  "tailSec": 0.45,
+  "lines": [
+    { "shot": 1, "text": "The call comes in at midnight. A woman whispers: Don't send police. If you do, he'll know.", "caption": "The call comes in at midnight. Don't send police." },
+    { "shot": 2, "text": "The rules are written in blood and bureaucracy. Rule one: Never confirm the address out loud.", "caption": "Rule one: Never confirm the address out loud." },
+    { "shot": 3, "text": "Rule two: If the caller asks for a pizza, they're in danger. Rule three: If the line goes dead, assume the worst.", "caption": "Rule two: Pizza means danger. Rule three: Dead line means assume the worst." },
+    { "shot": 4, "text": "Tonight, the caller isn't asking for help. She's giving a warning. Something is in her house.", "caption": "Tonight, the caller isn't asking for help. She's giving a warning." },
+    { "shot": 5, "text": "Something that wears a uniform.", "caption": "Something that wears a uniform." },
+    { "shot": 6, "text": "You pick up the radio. You don't send police. You send everything else.", "caption": "You pick up the radio. You don't send police. You send everything else." },
+    { "shot": 7, "text": "Some rules exist because someone already broke them and didn't survive.", "caption": "Some rules exist because someone already broke them and didn't survive." },
+    { "shot": 8, "text": "Dispatching is trust. Trust is survival.", "caption": "Dispatching is trust. Trust is survival." }
+  ]
+}

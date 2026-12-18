@@ -1,0 +1,16 @@
+{
+  "voice": "en-US-AndrewMultilingualNeural",
+  "rate": "+0%",
+  "leadSec": 0.20,
+  "tailSec": 0.45,
+  "lines": [
+    { "shot": 1, "text": "You sit down to work. You have all day. And somehow, it's 11:59 PM again.", "caption": "You sit down to work. You have all day. And somehow, it's 11:59 PM again." },
+    { "shot": 2, "text": "It's not laziness. Your brain is lying to you about how much time you have left.", "caption": "It's not laziness. Your brain is lying to you about how much time you have left." },
+    { "shot": 3, "text": "Your mind treats future you like a stranger. So today-you pushes the work onto tomorrow-you, who magically has more discipline, more energy, more time.", "caption": "Your mind treats future you like a stranger. Today-you pushes work onto tomorrow-you." },
+    { "shot": 4, "text": "Except tomorrow-you is just today-you with less sleep.", "caption": "Except tomorrow-you is just today-you with less sleep." },
+    { "shot": 5, "text": "Break the lie. Make the first step stupid small. Not write the report. Just open the document.", "caption": "Break the lie. Make the first step stupid small. Just open the document." },
+    { "shot": 6, "text": "One tiny action tricks your brain into starting, and starting is 80 percent of the battle.", "caption": "One tiny action tricks your brain into starting. Starting is eighty percent of the battle." },
+    { "shot": 7, "text": "Stop waiting for motivation. Start before you feel ready. Future-you will thank you.", "caption": "Stop waiting for motivation. Start before you feel ready." },
+    { "shot": 8, "text": "Like and subscribe for more explainers that actually make sense.", "caption": "Like and subscribe for more explainers that actually make sense." }
+  ]
+}

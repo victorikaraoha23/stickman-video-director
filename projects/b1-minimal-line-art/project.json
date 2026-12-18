@@ -1,0 +1,464 @@
+{
+  "version": 1,
+  "style": "B1",
+  "width": 1280,
+  "height": 720,
+  "fps": 30,
+  "voice": {
+    "path": "tts/narration.wav",
+    "lead": 0,
+    "tail": 0,
+    "contains_sfx": true
+  },
+  "captions": [
+    {
+      "start": 0.23,
+      "end": 6.173,
+      "text": "You sit down to work. You have all day. And somehow, it's 11:59 PM again."
+    },
+    {
+      "start": 6.18,
+      "end": 11.168,
+      "text": "It's not laziness. Your brain is lying to you about how much time you have left."
+    },
+    {
+      "start": 11.168,
+      "end": 23.193,
+      "text": "Your mind treats future you like a stranger. Today-you pushes work onto tomorrow-you."
+    },
+    {
+      "start": 23.192,
+      "end": 26.567,
+      "text": "Except tomorrow-you is just today-you with less sleep."
+    },
+    {
+      "start": 26.567,
+      "end": 33.367,
+      "text": "Break the lie. Make the first step stupid small. Just open the document."
+    },
+    {
+      "start": 33.367,
+      "end": 40.186,
+      "text": "One tiny action tricks your brain into starting. Starting is eighty percent of the battle."
+    },
+    {
+      "start": 40.193,
+      "end": 44.83,
+      "text": "Stop waiting for motivation. Start before you feel ready."
+    },
+    {
+      "start": 44.83,
+      "end": 46.06,
+      "text": "Like and subscribe for more explainers that actually make sense."
+    }
+  ],
+  "shots": [
+    {
+      "shot": 1,
+      "start": 0,
+      "end": 6.176,
+      "layers": [
+        {
+          "id": "actor-0",
+          "type": "image",
+          "path": "@b1/character-pose-sheet-v6.png",
+          "x": 640,
+          "y": 360,
+          "w": 400,
+          "h": 400,
+          "alpha": 1,
+          "motion": {
+            "role": "actor",
+            "reason": "subtle acting to hold attention"
+          },
+          "keys": [
+            {
+              "t": 0,
+              "x": 620,
+              "y": 340,
+              "scaleX": 0.9,
+              "scaleY": 0.9,
+              "alpha": 1
+            },
+            {
+              "t": 1.5,
+              "x": 660,
+              "y": 380,
+              "scaleX": 1.1,
+              "scaleY": 1.1,
+              "alpha": 1
+            },
+            {
+              "t": 6.176,
+              "x": 640,
+              "y": 360,
+              "scaleX": 1,
+              "scaleY": 1,
+              "alpha": 1
+            }
+          ],
+          "from": 0,
+          "to": 6.176
+        }
+      ]
+    },
+    {
+      "shot": 2,
+      "start": 6.176,
+      "end": 11.168,
+      "layers": [
+        {
+          "id": "actor-1",
+          "type": "image",
+          "path": "@b1/character-pose-sheet-v6.png",
+          "x": 640,
+          "y": 360,
+          "w": 400,
+          "h": 400,
+          "alpha": 1,
+          "motion": {
+            "role": "actor",
+            "reason": "subtle acting to hold attention"
+          },
+          "keys": [
+            {
+              "t": 0,
+              "x": 620,
+              "y": 340,
+              "scaleX": 0.9,
+              "scaleY": 0.9,
+              "alpha": 1
+            },
+            {
+              "t": 1.4975999999999996,
+              "x": 660,
+              "y": 380,
+              "scaleX": 1.1,
+              "scaleY": 1.1,
+              "alpha": 1
+            },
+            {
+              "t": 4.991999999999999,
+              "x": 640,
+              "y": 360,
+              "scaleX": 1,
+              "scaleY": 1,
+              "alpha": 1
+            }
+          ],
+          "from": 0,
+          "to": 4.991999999999999
+        }
+      ]
+    },
+    {
+      "shot": 3,
+      "start": 11.168,
+      "end": 23.193,
+      "layers": [
+        {
+          "id": "actor-2",
+          "type": "image",
+          "path": "@b1/character-pose-sheet-v6.png",
+          "x": 640,
+          "y": 360,
+          "w": 400,
+          "h": 400,
+          "alpha": 1,
+          "motion": {
+            "role": "actor",
+            "reason": "subtle acting to hold attention"
+          },
+          "keys": [
+            {
+              "t": 0,
+              "x": 620,
+              "y": 340,
+              "scaleX": 0.9,
+              "scaleY": 0.9,
+              "alpha": 1
+            },
+            {
+              "t": 1.5,
+              "x": 660,
+              "y": 380,
+              "scaleX": 1.1,
+              "scaleY": 1.1,
+              "alpha": 1
+            },
+            {
+              "t": 12.025000000000002,
+              "x": 640,
+              "y": 360,
+              "scaleX": 1,
+              "scaleY": 1,
+              "alpha": 1
+            }
+          ],
+          "from": 0,
+          "to": 12.025000000000002
+        }
+      ]
+    },
+    {
+      "shot": 4,
+      "start": 23.193,
+      "end": 26.567,
+      "layers": [
+        {
+          "id": "actor-3",
+          "type": "image",
+          "path": "@b1/character-pose-sheet-v6.png",
+          "x": 640,
+          "y": 360,
+          "w": 400,
+          "h": 400,
+          "alpha": 1,
+          "motion": {
+            "role": "actor",
+            "reason": "subtle acting to hold attention"
+          },
+          "keys": [
+            {
+              "t": 0,
+              "x": 620,
+              "y": 340,
+              "scaleX": 0.9,
+              "scaleY": 0.9,
+              "alpha": 1
+            },
+            {
+              "t": 1.0121999999999995,
+              "x": 660,
+              "y": 380,
+              "scaleX": 1.1,
+              "scaleY": 1.1,
+              "alpha": 1
+            },
+            {
+              "t": 3.3739999999999988,
+              "x": 640,
+              "y": 360,
+              "scaleX": 1,
+              "scaleY": 1,
+              "alpha": 1
+            }
+          ],
+          "from": 0,
+          "to": 3.3739999999999988
+        }
+      ]
+    },
+    {
+      "shot": 5,
+      "start": 26.567,
+      "end": 33.367,
+      "layers": [
+        {
+          "id": "actor-4",
+          "type": "image",
+          "path": "@b1/character-pose-sheet-v6.png",
+          "x": 640,
+          "y": 360,
+          "w": 400,
+          "h": 400,
+          "alpha": 1,
+          "motion": {
+            "role": "actor",
+            "reason": "subtle acting to hold attention"
+          },
+          "keys": [
+            {
+              "t": 0,
+              "x": 620,
+              "y": 340,
+              "scaleX": 0.9,
+              "scaleY": 0.9,
+              "alpha": 1
+            },
+            {
+              "t": 1.5,
+              "x": 660,
+              "y": 380,
+              "scaleX": 1.1,
+              "scaleY": 1.1,
+              "alpha": 1
+            },
+            {
+              "t": 6.799999999999997,
+              "x": 640,
+              "y": 360,
+              "scaleX": 1,
+              "scaleY": 1,
+              "alpha": 1
+            }
+          ],
+          "from": 0,
+          "to": 6.799999999999997
+        }
+      ]
+    },
+    {
+      "shot": 6,
+      "start": 33.367,
+      "end": 40.189,
+      "layers": [
+        {
+          "id": "actor-5",
+          "type": "image",
+          "path": "@b1/character-pose-sheet-v6.png",
+          "x": 640,
+          "y": 360,
+          "w": 400,
+          "h": 400,
+          "alpha": 1,
+          "motion": {
+            "role": "actor",
+            "reason": "subtle acting to hold attention"
+          },
+          "keys": [
+            {
+              "t": 0,
+              "x": 620,
+              "y": 340,
+              "scaleX": 0.9,
+              "scaleY": 0.9,
+              "alpha": 1
+            },
+            {
+              "t": 1.5,
+              "x": 660,
+              "y": 380,
+              "scaleX": 1.1,
+              "scaleY": 1.1,
+              "alpha": 1
+            },
+            {
+              "t": 6.822000000000003,
+              "x": 640,
+              "y": 360,
+              "scaleX": 1,
+              "scaleY": 1,
+              "alpha": 1
+            }
+          ],
+          "from": 0,
+          "to": 6.822000000000003
+        }
+      ]
+    },
+    {
+      "shot": 7,
+      "start": 40.189,
+      "end": 44.83,
+      "layers": [
+        {
+          "id": "actor-6",
+          "type": "image",
+          "path": "@b1/character-pose-sheet-v6.png",
+          "x": 640,
+          "y": 360,
+          "w": 400,
+          "h": 400,
+          "alpha": 1,
+          "motion": {
+            "role": "actor",
+            "reason": "subtle acting to hold attention"
+          },
+          "keys": [
+            {
+              "t": 0,
+              "x": 620,
+              "y": 340,
+              "scaleX": 0.9,
+              "scaleY": 0.9,
+              "alpha": 1
+            },
+            {
+              "t": 1.3922999999999994,
+              "x": 660,
+              "y": 380,
+              "scaleX": 1.1,
+              "scaleY": 1.1,
+              "alpha": 1
+            },
+            {
+              "t": 4.640999999999998,
+              "x": 640,
+              "y": 360,
+              "scaleX": 1,
+              "scaleY": 1,
+              "alpha": 1
+            }
+          ],
+          "from": 0,
+          "to": 4.640999999999998
+        }
+      ]
+    },
+    {
+      "shot": 8,
+      "start": 44.83,
+      "end": 46.363,
+      "layers": [
+        {
+          "id": "actor-7",
+          "type": "image",
+          "path": "@b1/character-pose-sheet-v6.png",
+          "x": 640,
+          "y": 360,
+          "w": 400,
+          "h": 400,
+          "alpha": 1,
+          "motion": {
+            "role": "actor",
+            "reason": "subtle acting to hold attention"
+          },
+          "keys": [
+            {
+              "t": 0,
+              "x": 620,
+              "y": 340,
+              "scaleX": 0.9,
+              "scaleY": 0.9,
+              "alpha": 1
+            },
+            {
+              "t": 0.45990000000000036,
+              "x": 660,
+              "y": 380,
+              "scaleX": 1.1,
+              "scaleY": 1.1,
+              "alpha": 1
+            },
+            {
+              "t": 1.5330000000000013,
+              "x": 640,
+              "y": 360,
+              "scaleX": 1,
+              "scaleY": 1,
+              "alpha": 1
+            }
+          ],
+          "from": 0,
+          "to": 1.5330000000000013
+        }
+      ]
+    }
+  ],
+  "sfx": [],
+  "reference_review": {
+    "author_id": "pipeline-author",
+    "capability": {
+      "mode": "limited",
+      "environment": "github-actions",
+      "limitations": [
+        {
+          "capability": "gpu",
+          "observed": "unavailable",
+          "impact": "no-WebGL-rendering"
+        }
+      ]
+    }
+  }
+}

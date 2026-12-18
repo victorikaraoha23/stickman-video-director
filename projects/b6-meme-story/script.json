@@ -1,0 +1,16 @@
+{
+  "voice": "en-US-GuyMultilingualNeural",
+  "rate": "+0%",
+  "leadSec": 0.20,
+  "tailSec": 0.45,
+  "lines": [
+    { "shot": 1, "text": "In 1925, a con man named Victor Lustig walked into a room of Paris scrap-metal dealers and sold them the Eiffel Tower.", "caption": "In 1925, Victor Lustig sold the Eiffel Tower to scrap-metal dealers." },
+    { "shot": 2, "text": "Not a replica. Not a piece. The whole thing.", "caption": "Not a replica. Not a piece. The whole thing." },
+    { "shot": 3, "text": "He posed as a government official, claimed the tower was too expensive to maintain, and auctioned it off in secret.", "caption": "He posed as a government official and auctioned it off in secret." },
+    { "shot": 4, "text": "The buyers believed him. They handed over cash. He vanished with a suitcase full of francs.", "caption": "The buyers believed him. He vanished with a suitcase full of francs." },
+    { "shot": 5, "text": "He did it twice.", "caption": "He did it twice." },
+    { "shot": 6, "text": "The greatest con isn't the lie. It's the confidence that makes you want to believe.", "caption": "The greatest con isn't the lie. It's the confidence that makes you believe." },
+    { "shot": 7, "text": "History's best salesman didn't sell a product. He sold a monument.", "caption": "History's best salesman didn't sell a product. He sold a monument." },
+    { "shot": 8, "text": "", "caption": "" }
+  ]
+}

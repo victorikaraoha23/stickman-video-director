@@ -1,0 +1,16 @@
+{
+  "voice": "en-US-JennyMultilingualNeural",
+  "rate": "+0%",
+  "leadSec": 0.20,
+  "tailSec": 0.45,
+  "lines": [
+    { "shot": 1, "text": "You're drowning. Everyone can see it. And still, you don't say a word.", "caption": "You're drowning. Everyone can see it. And still, you don't say a word." },
+    { "shot": 2, "text": "Asking for help feels like admitting failure. Like handing someone a map to your weaknesses.", "caption": "Asking for help feels like admitting failure." },
+    { "shot": 3, "text": "But here's what no one tells you: the strongest people aren't the ones who do it alone.", "caption": "The strongest people aren't the ones who do it alone." },
+    { "shot": 4, "text": "They're the ones who know when to reach out.", "caption": "They're the ones who know when to reach out." },
+    { "shot": 5, "text": "I'm not here to fix you. I'm here to remind you that a lifeline only works if you grab it.", "caption": "I'm here to remind you that a lifeline only works if you grab it." },
+    { "shot": 6, "text": "One text. One call. One sentence: I need help.", "caption": "One text. One call. I need help." },
+    { "shot": 7, "text": "That's not weakness. That's the first real step.", "caption": "That's not weakness. That's the first real step." },
+    { "shot": 8, "text": "You don't have to carry it alone.", "caption": "You don't have to carry it alone." }
+  ]
+}

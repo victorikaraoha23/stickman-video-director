@@ -1,0 +1,73 @@
+name: Render Stickman Videos
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      styles:
+        description: 'Comma-separated B styles to render (B1-B4, or "all")'
+        required: false
+        default: 'all'
+
+jobs:
+  render:
+    strategy:
+      fail-fast: false
+      matrix:
+        style: [B1, B2, B3, B4]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+          cache-dependency-path: skills/directing-stickman-videos/package.json
+
+      - name: Install npm dependencies
+        working-directory: skills/directing-stickman-videos
+        run: npm ci
+
+      - name: Setup Python + Edge TTS
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+        run: |
+          pip install edge-tts
+
+      - name: Run pipeline for ${{ matrix.style }}
+        id: pipeline
+        run: |
+          set -e
+          STYLE="${{ matrix.style }}"
+          case "$STYLE" in
+            B1) PROJECT="projects/b1-minimal-line-art" ;;
+            B2) PROJECT="projects/b2-colorful-hand-drawn" ;;
+            B3) PROJECT="projects/b3-retro-tv" ;;
+            B4) PROJECT="projects/b4-survival-thriller" ;;
+          esac
+          echo "Project: $PROJECT"
+          echo "Style: $STYLE"
+          node scripts/run-pipeline.mjs "$STYLE" "$PROJECT"
+          echo "FILM_PATH=$PROJECT/output/film.mp4" >> "$GITHUB_OUTPUT"
+
+      - name: Upload video artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: video-${{ matrix.style }}
+          path: projects/*/output/film.mp4
+          retention-days: 7
+
+  notify:
+    needs: render
+    runs-on: ubuntu-latest
+    if: always()
+    steps:
+      - name: Report render status
+        run: |
+          echo "Render jobs completed for styles: B1 B2 B3 B4"
+          echo "Download MP4 files from the Actions artifacts page."

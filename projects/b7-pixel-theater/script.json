@@ -1,0 +1,16 @@
+{
+  "voice": "en-US-AriaMultilingualNeural",
+  "rate": "+0%",
+  "leadSec": 0.20,
+  "tailSec": 0.45,
+  "lines": [
+    { "shot": 1, "text": "You're playing a game. One button. One choice. I don't care.", "caption": "You're playing a game. One button. One choice. I don't care." },
+    { "shot": 2, "text": "Press it once. Nothing happens.", "caption": "Press it once. Nothing happens." },
+    { "shot": 3, "text": "Press it ten times. The colors fade. The music slows.", "caption": "Press it ten times. The colors fade. The music slows." },
+    { "shot": 4, "text": "Press it a hundred times. The character stops moving. The screen goes dark.", "caption": "Press it a hundred times. The character stops moving." },
+    { "shot": 5, "text": "Every I don't care is a pixel removed from your life. Not dramatic. Not loud. Just gone.", "caption": "Every I don't care is a pixel removed from your life." },
+    { "shot": 6, "text": "One day you look up and realize you've pressed the button so many times there's nothing left to choose.", "caption": "One day you look up and there's nothing left to choose." },
+    { "shot": 7, "text": "Stop pressing. Pick something. Anything.", "caption": "Stop pressing. Pick something. Anything." },
+    { "shot": 8, "text": "Your life isn't a default setting. It's your input.", "caption": "Your life isn't a default setting. It's your input." }
+  ]
+}

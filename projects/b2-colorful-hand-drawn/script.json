@@ -1,0 +1,16 @@
+{
+  "voice": "en-US-EmmaMultilingualNeural",
+  "rate": "+0%",
+  "leadSec": 0.20,
+  "tailSec": 0.45,
+  "lines": [
+    { "shot": 1, "text": "You lie down, close your eyes, and suddenly your brain wants to talk about every mistake you made in 2014.", "caption": "You lie down, close your eyes, and suddenly your brain wants to talk about every mistake you made in 2014." },
+    { "shot": 2, "text": "Why does your mind get louder the harder you try to sleep?", "caption": "Why does your mind get louder the harder you try to sleep?" },
+    { "shot": 3, "text": "It's not because you have more problems at night. It's because you finally stopped distracting yourself.", "caption": "It's not because you have more problems at night. It's because you finally stopped distracting yourself." },
+    { "shot": 4, "text": "No phone, no noise, no tasks just you and your thoughts.", "caption": "No phone, no noise, no tasks just you and your thoughts." },
+    { "shot": 5, "text": "The fix isn't to silence your mind. It's to give it a small job.", "caption": "The fix isn't to silence your mind. It's to give it a small job." },
+    { "shot": 6, "text": "Name three things that went well today. Breathe for thirty seconds. Let the noise settle on its own.", "caption": "Name three things that went well today. Breathe for thirty seconds." },
+    { "shot": 7, "text": "Sleep isn't a battle you win. It's a door you stop fighting.", "caption": "Sleep isn't a battle you win. It's a door you stop fighting." },
+    { "shot": 8, "text": "Rest well.", "caption": "Rest well." }
+  ]
+}
