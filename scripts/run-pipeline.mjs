@@ -29,10 +29,79 @@ if (!['B1', 'B2', 'B3', 'B4'].includes(style)) {
   process.exit(1);
 }
 
+// Embedded script content (self-contained, doesn't depend on checked-out files)
+const SCRIPTS = {
+  B1: {
+    voice: "en-US-AndrewMultilingualNeural",
+    rate: "+0%",
+    leadSec: 0.20,
+    tailSec: 0.45,
+    lines: [
+      { shot: 1, text: "You sit down to work. You have all day. And somehow, it's 11:59 PM again.", caption: "You sit down to work. You have all day. And somehow, it's 11:59 PM again." },
+      { shot: 2, text: "It's not laziness. Your brain is lying to you about how much time you have left.", caption: "It's not laziness. Your brain is lying to you about how much time you have left." },
+      { shot: 3, text: "Your mind treats future you like a stranger. So today-you pushes the work onto tomorrow-you, who magically has more discipline, more energy, more time.", caption: "Your mind treats future you like a stranger. Today-you pushes work onto tomorrow-you." },
+      { shot: 4, text: "Except tomorrow-you is just today-you with less sleep.", caption: "Except tomorrow-you is just today-you with less sleep." },
+      { shot: 5, text: "Break the lie. Make the first step stupid small. Not write the report. Just open the document.", caption: "Break the lie. Make the first step stupid small. Just open the document." },
+      { shot: 6, text: "One tiny action tricks your brain into starting, and starting is 80 percent of the battle.", caption: "One tiny action tricks your brain into starting. Starting is eighty percent of the battle." },
+      { shot: 7, text: "Stop waiting for motivation. Start before you feel ready. Future-you will thank you.", caption: "Stop waiting for motivation. Start before you feel ready." },
+      { shot: 8, text: "Like and subscribe for more explainers that actually make sense.", caption: "Like and subscribe for more explainers that actually make sense." }
+    ]
+  },
+  B2: {
+    voice: "en-US-EmmaMultilingualNeural",
+    rate: "+0%",
+    leadSec: 0.20,
+    tailSec: 0.45,
+    lines: [
+      { shot: 1, text: "You lie down, close your eyes, and suddenly your brain wants to talk about every mistake you made in 2014.", caption: "You lie down, close your eyes, and suddenly your brain wants to talk about every mistake you made in 2014." },
+      { shot: 2, text: "Why does your mind get louder the harder you try to sleep?", caption: "Why does your mind get louder the harder you try to sleep?" },
+      { shot: 3, text: "It's not because you have more problems at night. It's because you finally stopped distracting yourself.", caption: "It's not because you have more problems at night. It's because you finally stopped distracting yourself." },
+      { shot: 4, text: "No phone, no noise, no tasks just you and your thoughts.", caption: "No phone, no noise, no tasks just you and your thoughts." },
+      { shot: 5, text: "The fix isn't to silence your mind. It's to give it a small job.", caption: "The fix isn't to silence your mind. It's to give it a small job." },
+      { shot: 6, text: "Name three things that went well today. Breathe for thirty seconds. Let the noise settle on its own.", caption: "Name three things that went well today. Breathe for thirty seconds." },
+      { shot: 7, text: "Sleep isn't a battle you win. It's a door you stop fighting.", caption: "Sleep isn't a battle you win. It's a door you stop fighting." },
+      { shot: 8, text: "Rest well.", caption: "Rest well." }
+    ]
+  },
+  B3: {
+    voice: "en-US-GuyMultilingualNeural",
+    rate: "+0%",
+    leadSec: 0.20,
+    tailSec: 0.45,
+    lines: [
+      { shot: 1, text: "You wake up. The house is dark. Except, the living room TV is on. Static. A faint glow.", caption: "You wake up. The house is dark. Except, the living room TV is on." },
+      { shot: 2, text: "You didn't turn it on. No one else is awake.", caption: "You didn't turn it on. No one else is awake." },
+      { shot: 3, text: "Most nights, nothing happens. But sometimes, in the dead air between stations, something leaks through a voice, an image, a signal from nowhere.", caption: "Sometimes, in the dead air between stations, something leaks through." },
+      { shot: 4, text: "Scientists call it atmospheric noise. Engineers call it interference.", caption: "Scientists call it atmospheric noise. Engineers call it interference." },
+      { shot: 5, text: "But at 3 AM, with the volume low and the lights off, it feels like a message.", caption: "But at 3 AM, it feels like a message." },
+      { shot: 6, text: "Next time it happens, don't change the channel. Sit still. Listen.", caption: "Next time it happens, don't change the channel. Sit still. Listen." },
+      { shot: 7, text: "The static might be trying to tell you something.", caption: "The static might be trying to tell you something." },
+      { shot: 8, text: "Stay curious. Stay up late.", caption: "Stay curious. Stay up late." }
+    ]
+  },
+  B4: {
+    voice: "en-US-GuyMultilingualNeural",
+    rate: "+0%",
+    leadSec: 0.20,
+    tailSec: 0.45,
+    lines: [
+      { shot: 1, text: "The call comes in at midnight. A woman whispers: Don't send police. If you do, he'll know.", caption: "The call comes in at midnight. Don't send police." },
+      { shot: 2, text: "The rules are written in blood and bureaucracy. Rule one: Never confirm the address out loud.", caption: "Rule one: Never confirm the address out loud." },
+      { shot: 3, text: "Rule two: If the caller asks for a pizza, they're in danger. Rule three: If the line goes dead, assume the worst.", caption: "Rule two: Pizza means danger. Rule three: Dead line means assume the worst." },
+      { shot: 4, text: "Tonight, the caller isn't asking for help. She's giving a warning. Something is in her house.", caption: "Tonight, the caller isn't asking for help. She's giving a warning." },
+      { shot: 5, text: "Something that wears a uniform.", caption: "Something that wears a uniform." },
+      { shot: 6, text: "You pick up the radio. You don't send police. You send everything else.", caption: "You pick up the radio. You don't send police. You send everything else." },
+      { shot: 7, text: "Some rules exist because someone already broke them and didn't survive.", caption: "Some rules exist because someone already broke them and didn't survive." },
+      { shot: 8, text: "Dispatching is trust. Trust is survival.", caption: "Dispatching is trust. Trust is survival." }
+    ]
+  }
+};
+
 const absProject = path.resolve(ROOT, projectDir);
 const absTts = path.join(absProject, 'tts');
 const absOutput = path.join(absProject, 'output');
 const projectPath = path.join(absProject, 'project.json');
+const scriptPath = path.join(absProject, 'script.json');
 
 function run(cmd, args, opts = {}) {
   const result = spawnSync(cmd, args, {
@@ -86,9 +155,10 @@ if (!fs.existsSync(projectPath)) {
 
 let project = jsonFile(projectPath);
 
-// ── Step 2: Edge TTS narration ──────────────────────────────────────────
+// ── Step 2: Write script.json (embedded) + Edge TTS narration ───────────
 console.log('\n--- Step 2: Edge TTS narration ---');
-run('node', [EDGE_TTS_NARRATE, path.join(absProject, 'script.json'), absTts]);
+saveJson(scriptPath, SCRIPTS[style]);
+run('node', [EDGE_TTS_NARRATE, scriptPath, absTts]);
 
 const timings = jsonFile(path.join(absTts, 'timings.json'));
 const captions = jsonFile(path.join(absTts, 'captions.json'));
