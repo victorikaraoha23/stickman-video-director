@@ -140,7 +140,7 @@ console.log('project.json updated');
 
 // ── Step 4: autopilot preview ───────────────────────────────────────────
 console.log('\n--- Step 4: autopilot preview ---');
-run('node', [AUTOPILOT, 'preview', absProject, '--seconds', '20', '--replace']);
+run('node', [AUTOPILOT, 'preview', projectPath, '--seconds', '20', '--replace']);
 
 const reportPath = path.join(absOutput, 'preview-report.json');
 const report = jsonFile(reportPath);
@@ -211,11 +211,11 @@ console.log('review.json written');
 
 // ── Step 6: autopilot approve ───────────────────────────────────────────
 console.log('\n--- Step 6: autopilot approve ---');
-run('node', [AUTOPILOT, 'approve', absProject, '--note', 'Auto-approved by GitHub Actions pipeline', '--visual-review', reviewPath]);
+run('node', [AUTOPILOT, 'approve', projectPath, '--note', 'Auto-approved by GitHub Actions pipeline', '--visual-review', reviewPath]);
 
 // ── Step 7: autopilot render ────────────────────────────────────────────
 console.log('\n--- Step 7: autopilot render ---');
-run('node', [AUTOPILOT, 'render', absProject, '--replace']);
+run('node', [AUTOPILOT, 'render', projectPath, '--replace']);
 
 const filmPath = path.join(absOutput, 'film.mp4');
 console.log(`\n=== Pipeline complete: ${filmPath} ===`);
