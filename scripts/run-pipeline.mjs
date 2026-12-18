@@ -175,6 +175,13 @@ const refIds = {
 
 const refId = refIds[style]?.[0];
 
+const checks = {
+  B1: ['drawing_character', 'semantic_acting', 'contact_continuity', 'composition_evidence', 'typography_captions', 'timing_pacing', 'sound'],
+  B2: ['color_handdrawn_design', 'semantic_motion_states', 'contact_continuity', 'composition_progression', 'typography_captions', 'timing_pacing', 'sound'],
+  B3: ['silhouette_design', 'semantic_action', 'graphic_inventory', 'contact_occlusion', 'composition_editing', 'television_finish', 'typography_captions', 'timing_pacing', 'sound'],
+};
+const styleChecks = checks[style] || ['typography_captions', 'timing_pacing', 'sound'];
+
 project.shots = timings.shots.map((s, si) => {
   const span = s.end - s.start;
   const id = `shot-${si}`;
@@ -249,13 +256,6 @@ const previewMp4 = path.join(absOutput, 'preview.mp4');
 const evidenceDir = path.join(absOutput, 'preview-reference');
 const evFiles = fs.readdirSync(evidenceDir).filter(f => fs.statSync(path.join(evidenceDir, f)).isFile());
 const evidenceHash = evFiles.length ? hashFile(path.join(evidenceDir, evFiles[0])) : '';
-
-const checks = {
-  B1: ['drawing_character', 'semantic_acting', 'contact_continuity', 'composition_evidence', 'typography_captions', 'timing_pacing', 'sound'],
-  B2: ['color_handdrawn_design', 'semantic_motion_states', 'contact_continuity', 'composition_progression', 'typography_captions', 'timing_pacing', 'sound'],
-  B3: ['silhouette_design', 'semantic_action', 'graphic_inventory', 'contact_occlusion', 'composition_editing', 'television_finish', 'typography_captions', 'timing_pacing', 'sound'],
-};
-const styleChecks = checks[style] || ['typography_captions', 'timing_pacing', 'sound'];
 
 const review = {
   schema: 1,
