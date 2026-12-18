@@ -15,7 +15,7 @@ import crypto from 'node:crypto';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const AUTOPILOT = path.join(ROOT, 'skills/directing-stickman-videos/scripts/autopilot.mjs');
-const ESPEAK_NARRATE = path.join(ROOT, 'scripts/espeak-narrate.py');
+const PIPER_NARRATE = path.join(ROOT, 'scripts/piper-narrate.py');
 
 const [style, projectDir] = process.argv.slice(2);
 
@@ -158,7 +158,7 @@ let project = jsonFile(projectPath);
 // ── Step 2: Write script.json (embedded) + Piper TTS narration ──────────
 console.log('\n--- Step 2: Piper TTS narration ---');
 saveJson(scriptPath, SCRIPTS[style]);
-run('python3', [ESPEAK_NARRATE, scriptPath, absTts]);
+run('python3', [PIPER_NARRATE, scriptPath, absTts]);
 
 const timings = jsonFile(path.join(absTts, 'timings.json'));
 const captions = jsonFile(path.join(absTts, 'captions.json'));

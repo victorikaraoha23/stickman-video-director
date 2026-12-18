@@ -1,5 +1,5 @@
 .worktrees/
-node_modules
+node_modules/
 node_modules/
 .env
 .env.*
@@ -7,3 +7,9 @@ node_modules/
 __pycache__/
 *.pyc
 autopilot-work/
+projects/*/output/
+projects/*/tts/
+*.wav
+*.m4a
+*.onnx
+*.onnx.json

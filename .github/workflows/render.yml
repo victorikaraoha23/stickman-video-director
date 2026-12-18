@@ -36,9 +36,9 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - name: Install espeak-ng TTS
+      - name: Install Piper TTS
         run: |
-          sudo apt-get update -y && sudo apt-get install -y espeak-ng
+          pip install piper-tts
       - name: Install ffmpeg
         run: |
           sudo apt-get update -y && sudo apt-get install -y ffmpeg
