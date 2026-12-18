@@ -1,0 +1,933 @@
+{
+  "voice": "en_US-lessac-medium",
+  "leadSec": 0.2,
+  "tailSec": 0.45,
+  "duration": 39.497,
+  "words": [
+    {
+      "index": 0,
+      "word": "You",
+      "clean": "you",
+      "start": 0.0,
+      "end": 0.332
+    },
+    {
+      "index": 1,
+      "word": "sit",
+      "clean": "sit",
+      "start": 0.332,
+      "end": 0.664
+    },
+    {
+      "index": 2,
+      "word": "down",
+      "clean": "down",
+      "start": 0.664,
+      "end": 0.996
+    },
+    {
+      "index": 3,
+      "word": "to",
+      "clean": "to",
+      "start": 0.996,
+      "end": 1.328
+    },
+    {
+      "index": 4,
+      "word": "work.",
+      "clean": "work",
+      "start": 1.328,
+      "end": 1.66
+    },
+    {
+      "index": 5,
+      "word": "You",
+      "clean": "you",
+      "start": 1.66,
+      "end": 1.991
+    },
+    {
+      "index": 6,
+      "word": "have",
+      "clean": "have",
+      "start": 1.991,
+      "end": 2.323
+    },
+    {
+      "index": 7,
+      "word": "all",
+      "clean": "all",
+      "start": 2.323,
+      "end": 2.655
+    },
+    {
+      "index": 8,
+      "word": "day.",
+      "clean": "day",
+      "start": 2.655,
+      "end": 2.987
+    },
+    {
+      "index": 9,
+      "word": "And",
+      "clean": "and",
+      "start": 2.987,
+      "end": 3.319
+    },
+    {
+      "index": 10,
+      "word": "somehow,",
+      "clean": "somehow",
+      "start": 3.319,
+      "end": 3.651
+    },
+    {
+      "index": 11,
+      "word": "it's",
+      "clean": "it's",
+      "start": 3.651,
+      "end": 3.983
+    },
+    {
+      "index": 12,
+      "word": "11:59",
+      "clean": "11:59",
+      "start": 3.983,
+      "end": 4.315
+    },
+    {
+      "index": 13,
+      "word": "PM",
+      "clean": "pm",
+      "start": 4.315,
+      "end": 4.647
+    },
+    {
+      "index": 14,
+      "word": "again.",
+      "clean": "again",
+      "start": 4.647,
+      "end": 4.979
+    },
+    {
+      "index": 15,
+      "word": "It's",
+      "clean": "it's",
+      "start": 4.979,
+      "end": 5.311
+    },
+    {
+      "index": 16,
+      "word": "not",
+      "clean": "not",
+      "start": 5.311,
+      "end": 5.642
+    },
+    {
+      "index": 17,
+      "word": "laziness.",
+      "clean": "laziness",
+      "start": 5.642,
+      "end": 5.974
+    },
+    {
+      "index": 18,
+      "word": "Your",
+      "clean": "your",
+      "start": 5.974,
+      "end": 6.306
+    },
+    {
+      "index": 19,
+      "word": "brain",
+      "clean": "brain",
+      "start": 6.306,
+      "end": 6.638
+    },
+    {
+      "index": 20,
+      "word": "is",
+      "clean": "is",
+      "start": 6.638,
+      "end": 6.97
+    },
+    {
+      "index": 21,
+      "word": "lying",
+      "clean": "lying",
+      "start": 6.97,
+      "end": 7.302
+    },
+    {
+      "index": 22,
+      "word": "to",
+      "clean": "to",
+      "start": 7.302,
+      "end": 7.634
+    },
+    {
+      "index": 23,
+      "word": "you",
+      "clean": "you",
+      "start": 7.634,
+      "end": 7.966
+    },
+    {
+      "index": 24,
+      "word": "about",
+      "clean": "about",
+      "start": 7.966,
+      "end": 8.298
+    },
+    {
+      "index": 25,
+      "word": "how",
+      "clean": "how",
+      "start": 8.298,
+      "end": 8.63
+    },
+    {
+      "index": 26,
+      "word": "much",
+      "clean": "much",
+      "start": 8.63,
+      "end": 8.962
+    },
+    {
+      "index": 27,
+      "word": "time",
+      "clean": "time",
+      "start": 8.962,
+      "end": 9.293
+    },
+    {
+      "index": 28,
+      "word": "you",
+      "clean": "you",
+      "start": 9.293,
+      "end": 9.625
+    },
+    {
+      "index": 29,
+      "word": "have",
+      "clean": "have",
+      "start": 9.625,
+      "end": 9.957
+    },
+    {
+      "index": 30,
+      "word": "left.",
+      "clean": "left",
+      "start": 9.957,
+      "end": 10.289
+    },
+    {
+      "index": 31,
+      "word": "Your",
+      "clean": "your",
+      "start": 10.289,
+      "end": 10.621
+    },
+    {
+      "index": 32,
+      "word": "mind",
+      "clean": "mind",
+      "start": 10.621,
+      "end": 10.953
+    },
+    {
+      "index": 33,
+      "word": "treats",
+      "clean": "treats",
+      "start": 10.953,
+      "end": 11.285
+    },
+    {
+      "index": 34,
+      "word": "future",
+      "clean": "future",
+      "start": 11.285,
+      "end": 11.617
+    },
+    {
+      "index": 35,
+      "word": "you",
+      "clean": "you",
+      "start": 11.617,
+      "end": 11.949
+    },
+    {
+      "index": 36,
+      "word": "like",
+      "clean": "like",
+      "start": 11.949,
+      "end": 12.281
+    },
+    {
+      "index": 37,
+      "word": "a",
+      "clean": "a",
+      "start": 12.281,
+      "end": 12.612
+    },
+    {
+      "index": 38,
+      "word": "stranger.",
+      "clean": "stranger",
+      "start": 12.612,
+      "end": 12.944
+    },
+    {
+      "index": 39,
+      "word": "So",
+      "clean": "so",
+      "start": 12.944,
+      "end": 13.276
+    },
+    {
+      "index": 40,
+      "word": "today-you",
+      "clean": "today-you",
+      "start": 13.276,
+      "end": 13.608
+    },
+    {
+      "index": 41,
+      "word": "pushes",
+      "clean": "pushes",
+      "start": 13.608,
+      "end": 13.94
+    },
+    {
+      "index": 42,
+      "word": "the",
+      "clean": "the",
+      "start": 13.94,
+      "end": 14.272
+    },
+    {
+      "index": 43,
+      "word": "work",
+      "clean": "work",
+      "start": 14.272,
+      "end": 14.604
+    },
+    {
+      "index": 44,
+      "word": "onto",
+      "clean": "onto",
+      "start": 14.604,
+      "end": 14.936
+    },
+    {
+      "index": 45,
+      "word": "tomorrow-you,",
+      "clean": "tomorrow-you",
+      "start": 14.936,
+      "end": 15.268
+    },
+    {
+      "index": 46,
+      "word": "who",
+      "clean": "who",
+      "start": 15.268,
+      "end": 15.6
+    },
+    {
+      "index": 47,
+      "word": "magically",
+      "clean": "magically",
+      "start": 15.6,
+      "end": 15.932
+    },
+    {
+      "index": 48,
+      "word": "has",
+      "clean": "has",
+      "start": 15.932,
+      "end": 16.263
+    },
+    {
+      "index": 49,
+      "word": "more",
+      "clean": "more",
+      "start": 16.263,
+      "end": 16.595
+    },
+    {
+      "index": 50,
+      "word": "discipline,",
+      "clean": "discipline",
+      "start": 16.595,
+      "end": 16.927
+    },
+    {
+      "index": 51,
+      "word": "more",
+      "clean": "more",
+      "start": 16.927,
+      "end": 17.259
+    },
+    {
+      "index": 52,
+      "word": "energy,",
+      "clean": "energy",
+      "start": 17.259,
+      "end": 17.591
+    },
+    {
+      "index": 53,
+      "word": "more",
+      "clean": "more",
+      "start": 17.591,
+      "end": 17.923
+    },
+    {
+      "index": 54,
+      "word": "time.",
+      "clean": "time",
+      "start": 17.923,
+      "end": 18.255
+    },
+    {
+      "index": 55,
+      "word": "Except",
+      "clean": "except",
+      "start": 18.255,
+      "end": 18.587
+    },
+    {
+      "index": 56,
+      "word": "tomorrow-you",
+      "clean": "tomorrow-you",
+      "start": 18.587,
+      "end": 18.919
+    },
+    {
+      "index": 57,
+      "word": "is",
+      "clean": "is",
+      "start": 18.919,
+      "end": 19.251
+    },
+    {
+      "index": 58,
+      "word": "just",
+      "clean": "just",
+      "start": 19.251,
+      "end": 19.583
+    },
+    {
+      "index": 59,
+      "word": "today-you",
+      "clean": "today-you",
+      "start": 19.583,
+      "end": 19.914
+    },
+    {
+      "index": 60,
+      "word": "with",
+      "clean": "with",
+      "start": 19.914,
+      "end": 20.246
+    },
+    {
+      "index": 61,
+      "word": "less",
+      "clean": "less",
+      "start": 20.246,
+      "end": 20.578
+    },
+    {
+      "index": 62,
+      "word": "sleep.",
+      "clean": "sleep",
+      "start": 20.578,
+      "end": 20.91
+    },
+    {
+      "index": 63,
+      "word": "Break",
+      "clean": "break",
+      "start": 20.91,
+      "end": 21.242
+    },
+    {
+      "index": 64,
+      "word": "the",
+      "clean": "the",
+      "start": 21.242,
+      "end": 21.574
+    },
+    {
+      "index": 65,
+      "word": "lie.",
+      "clean": "lie",
+      "start": 21.574,
+      "end": 21.906
+    },
+    {
+      "index": 66,
+      "word": "Make",
+      "clean": "make",
+      "start": 21.906,
+      "end": 22.238
+    },
+    {
+      "index": 67,
+      "word": "the",
+      "clean": "the",
+      "start": 22.238,
+      "end": 22.57
+    },
+    {
+      "index": 68,
+      "word": "first",
+      "clean": "first",
+      "start": 22.57,
+      "end": 22.902
+    },
+    {
+      "index": 69,
+      "word": "step",
+      "clean": "step",
+      "start": 22.902,
+      "end": 23.234
+    },
+    {
+      "index": 70,
+      "word": "stupid",
+      "clean": "stupid",
+      "start": 23.234,
+      "end": 23.565
+    },
+    {
+      "index": 71,
+      "word": "small.",
+      "clean": "small",
+      "start": 23.565,
+      "end": 23.897
+    },
+    {
+      "index": 72,
+      "word": "Not",
+      "clean": "not",
+      "start": 23.897,
+      "end": 24.229
+    },
+    {
+      "index": 73,
+      "word": "write",
+      "clean": "write",
+      "start": 24.229,
+      "end": 24.561
+    },
+    {
+      "index": 74,
+      "word": "the",
+      "clean": "the",
+      "start": 24.561,
+      "end": 24.893
+    },
+    {
+      "index": 75,
+      "word": "report.",
+      "clean": "report",
+      "start": 24.893,
+      "end": 25.225
+    },
+    {
+      "index": 76,
+      "word": "Just",
+      "clean": "just",
+      "start": 25.225,
+      "end": 25.557
+    },
+    {
+      "index": 77,
+      "word": "open",
+      "clean": "open",
+      "start": 25.557,
+      "end": 25.889
+    },
+    {
+      "index": 78,
+      "word": "the",
+      "clean": "the",
+      "start": 25.889,
+      "end": 26.221
+    },
+    {
+      "index": 79,
+      "word": "document.",
+      "clean": "document",
+      "start": 26.221,
+      "end": 26.553
+    },
+    {
+      "index": 80,
+      "word": "One",
+      "clean": "one",
+      "start": 26.553,
+      "end": 26.885
+    },
+    {
+      "index": 81,
+      "word": "tiny",
+      "clean": "tiny",
+      "start": 26.885,
+      "end": 27.216
+    },
+    {
+      "index": 82,
+      "word": "action",
+      "clean": "action",
+      "start": 27.216,
+      "end": 27.548
+    },
+    {
+      "index": 83,
+      "word": "tricks",
+      "clean": "tricks",
+      "start": 27.548,
+      "end": 27.88
+    },
+    {
+      "index": 84,
+      "word": "your",
+      "clean": "your",
+      "start": 27.88,
+      "end": 28.212
+    },
+    {
+      "index": 85,
+      "word": "brain",
+      "clean": "brain",
+      "start": 28.212,
+      "end": 28.544
+    },
+    {
+      "index": 86,
+      "word": "into",
+      "clean": "into",
+      "start": 28.544,
+      "end": 28.876
+    },
+    {
+      "index": 87,
+      "word": "starting,",
+      "clean": "starting",
+      "start": 28.876,
+      "end": 29.208
+    },
+    {
+      "index": 88,
+      "word": "and",
+      "clean": "and",
+      "start": 29.208,
+      "end": 29.54
+    },
+    {
+      "index": 89,
+      "word": "starting",
+      "clean": "starting",
+      "start": 29.54,
+      "end": 29.872
+    },
+    {
+      "index": 90,
+      "word": "is",
+      "clean": "is",
+      "start": 29.872,
+      "end": 30.204
+    },
+    {
+      "index": 91,
+      "word": "80",
+      "clean": "80",
+      "start": 30.204,
+      "end": 30.535
+    },
+    {
+      "index": 92,
+      "word": "percent",
+      "clean": "percent",
+      "start": 30.535,
+      "end": 30.867
+    },
+    {
+      "index": 93,
+      "word": "of",
+      "clean": "of",
+      "start": 30.867,
+      "end": 31.199
+    },
+    {
+      "index": 94,
+      "word": "the",
+      "clean": "the",
+      "start": 31.199,
+      "end": 31.531
+    },
+    {
+      "index": 95,
+      "word": "battle.",
+      "clean": "battle",
+      "start": 31.531,
+      "end": 31.863
+    },
+    {
+      "index": 96,
+      "word": "Stop",
+      "clean": "stop",
+      "start": 31.863,
+      "end": 32.195
+    },
+    {
+      "index": 97,
+      "word": "waiting",
+      "clean": "waiting",
+      "start": 32.195,
+      "end": 32.527
+    },
+    {
+      "index": 98,
+      "word": "for",
+      "clean": "for",
+      "start": 32.527,
+      "end": 32.859
+    },
+    {
+      "index": 99,
+      "word": "motivation.",
+      "clean": "motivation",
+      "start": 32.859,
+      "end": 33.191
+    },
+    {
+      "index": 100,
+      "word": "Start",
+      "clean": "start",
+      "start": 33.191,
+      "end": 33.523
+    },
+    {
+      "index": 101,
+      "word": "before",
+      "clean": "before",
+      "start": 33.523,
+      "end": 33.855
+    },
+    {
+      "index": 102,
+      "word": "you",
+      "clean": "you",
+      "start": 33.855,
+      "end": 34.186
+    },
+    {
+      "index": 103,
+      "word": "feel",
+      "clean": "feel",
+      "start": 34.186,
+      "end": 34.518
+    },
+    {
+      "index": 104,
+      "word": "ready.",
+      "clean": "ready",
+      "start": 34.518,
+      "end": 34.85
+    },
+    {
+      "index": 105,
+      "word": "Future-you",
+      "clean": "future-you",
+      "start": 34.85,
+      "end": 35.182
+    },
+    {
+      "index": 106,
+      "word": "will",
+      "clean": "will",
+      "start": 35.182,
+      "end": 35.514
+    },
+    {
+      "index": 107,
+      "word": "thank",
+      "clean": "thank",
+      "start": 35.514,
+      "end": 35.846
+    },
+    {
+      "index": 108,
+      "word": "you.",
+      "clean": "you",
+      "start": 35.846,
+      "end": 36.178
+    },
+    {
+      "index": 109,
+      "word": "Like",
+      "clean": "like",
+      "start": 36.178,
+      "end": 36.51
+    },
+    {
+      "index": 110,
+      "word": "and",
+      "clean": "and",
+      "start": 36.51,
+      "end": 36.842
+    },
+    {
+      "index": 111,
+      "word": "subscribe",
+      "clean": "subscribe",
+      "start": 36.842,
+      "end": 37.174
+    },
+    {
+      "index": 112,
+      "word": "for",
+      "clean": "for",
+      "start": 37.174,
+      "end": 37.506
+    },
+    {
+      "index": 113,
+      "word": "more",
+      "clean": "more",
+      "start": 37.506,
+      "end": 37.837
+    },
+    {
+      "index": 114,
+      "word": "explainers",
+      "clean": "explainers",
+      "start": 37.837,
+      "end": 38.169
+    },
+    {
+      "index": 115,
+      "word": "that",
+      "clean": "that",
+      "start": 38.169,
+      "end": 38.501
+    },
+    {
+      "index": 116,
+      "word": "actually",
+      "clean": "actually",
+      "start": 38.501,
+      "end": 38.833
+    },
+    {
+      "index": 117,
+      "word": "make",
+      "clean": "make",
+      "start": 38.833,
+      "end": 39.165
+    },
+    {
+      "index": 118,
+      "word": "sense.",
+      "clean": "sense",
+      "start": 39.165,
+      "end": 39.497
+    }
+  ],
+  "captions": [
+    {
+      "start": 0.0,
+      "end": 4.979,
+      "text": "You sit down to work. You have all day. And somehow, it's 11:59 PM again.",
+      "shot": 1
+    },
+    {
+      "start": 4.979,
+      "end": 10.289,
+      "text": "It's not laziness. Your brain is lying to you about how much time you have left.",
+      "shot": 2
+    },
+    {
+      "start": 10.289,
+      "end": 18.255,
+      "text": "Your mind treats future you like a stranger. Today-you pushes work onto tomorrow-you.",
+      "shot": 3
+    },
+    {
+      "start": 18.255,
+      "end": 20.91,
+      "text": "Except tomorrow-you is just today-you with less sleep.",
+      "shot": 4
+    },
+    {
+      "start": 20.91,
+      "end": 26.553,
+      "text": "Break the lie. Make the first step stupid small. Just open the document.",
+      "shot": 5
+    },
+    {
+      "start": 26.553,
+      "end": 31.863,
+      "text": "One tiny action tricks your brain into starting. Starting is eighty percent of the battle.",
+      "shot": 6
+    },
+    {
+      "start": 31.863,
+      "end": 36.178,
+      "text": "Stop waiting for motivation. Start before you feel ready.",
+      "shot": 7
+    },
+    {
+      "start": 36.178,
+      "end": 39.377,
+      "text": "Like and subscribe for more explainers that actually make sense.",
+      "shot": 8
+    }
+  ],
+  "shots": [
+    {
+      "shot": 1,
+      "start": 0.0,
+      "end": 4.979
+    },
+    {
+      "shot": 2,
+      "start": 4.979,
+      "end": 10.289
+    },
+    {
+      "shot": 3,
+      "start": 10.289,
+      "end": 18.255
+    },
+    {
+      "shot": 4,
+      "start": 18.255,
+      "end": 20.91
+    },
+    {
+      "shot": 5,
+      "start": 20.91,
+      "end": 26.553
+    },
+    {
+      "shot": 6,
+      "start": 26.553,
+      "end": 31.863
+    },
+    {
+      "shot": 7,
+      "start": 31.863,
+      "end": 36.178
+    },
+    {
+      "shot": 8,
+      "start": 36.178,
+      "end": 39.497
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+file '/home/ubuntu/stickman-video-director/projects/b1-minimal-line-art/tts/tts_lines/lead.wav'
+file '/home/ubuntu/stickman-video-director/projects/b1-minimal-line-art/tts/tts_lines/continuous_conv.wav'
+file '/home/ubuntu/stickman-video-director/projects/b1-minimal-line-art/tts/tts_lines/tail.wav'
