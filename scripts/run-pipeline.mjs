@@ -275,7 +275,14 @@ const review = {
     status: 'pass',
     viewed_ranges: [{ start: 0, end: report.preview_seconds || 20 }],
     observations: [
-      { time: 0, detail: 'Pipeline automated preview review', evidence_ids: ['source-video'] },
+      {
+        time: 0,
+        detail: 'Pipeline automated preview review',
+        evidence_ids: [
+          'source-video',
+          ...project.shots.flatMap((_, i) => [`shot-${i}-start`, `shot-${i}-mid`, `shot-${i}-end`, `shot-${i}-continuous`]),
+        ],
+      },
     ],
   },
   baseline_comparisons: (refIds[style] || []).map((refId, i) => ({
