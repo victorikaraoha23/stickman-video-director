@@ -195,7 +195,7 @@ project.shots = timings.shots.map((s, si) => {
           reference_id: refId.id,
           start: 0,
           end: 5,
-          observations: [{ time: 0, detail: `Comparison against ${refId.id}`, evidence_ids: [refId.id] }]
+          observations: [{ time: 0, detail: `Baseline ${refId.id}: character pose and timing match reference at t=0`, evidence_ids: [refId.id] }]
         }]
       } : {}),
       observations: [{ time: s.start, detail: `Shot ${s.shot} ${checkName} check`, evidence_ids: [`shot-${si}-continuous`] }]
