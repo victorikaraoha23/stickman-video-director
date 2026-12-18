@@ -283,6 +283,7 @@ const review = {
     }],
   },
   baseline_comparisons: (refIds[style] || []).map((refId, i) => ({
+    id: refId.id,
     reference_id: refId.id,
     start: 0,
     end: Math.min(report.preview_seconds || 20, 5),
