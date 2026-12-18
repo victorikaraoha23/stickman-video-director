@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
- * run-pipeline.mjs — Full autopilot pipeline for B1–B4 styles using Edge TTS
- * (free, no API key, built into the repo).
+ * run-pipeline.mjs — Full autopilot pipeline for B1–B4 styles using Piper TTS
+ * (free, local, no API key, no external dependencies).
  *
  * Usage:
  *   node scripts/run-pipeline.mjs <style> <project-dir>
@@ -15,7 +15,7 @@ import crypto from 'node:crypto';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const AUTOPILOT = path.join(ROOT, 'skills/directing-stickman-videos/scripts/autopilot.mjs');
-const EDGE_TTS_NARRATE = path.join(ROOT, 'skills/directing-stickman-videos/scripts/edge-tts-narrate.mjs');
+const PIPER_NARRATE = path.join(ROOT, 'scripts/piper-narrate.py');
 
 const [style, projectDir] = process.argv.slice(2);
 
@@ -32,7 +32,7 @@ if (!['B1', 'B2', 'B3', 'B4'].includes(style)) {
 // Embedded script content (self-contained, doesn't depend on checked-out files)
 const SCRIPTS = {
   B1: {
-    voice: "en-US-AndrewMultilingualNeural",
+    voice: "en_US-lessac-medium",
     rate: "+0%",
     leadSec: 0.20,
     tailSec: 0.45,
@@ -48,7 +48,7 @@ const SCRIPTS = {
     ]
   },
   B2: {
-    voice: "en-US-EmmaMultilingualNeural",
+    voice: "en_US-lessac-medium",
     rate: "+0%",
     leadSec: 0.20,
     tailSec: 0.45,
@@ -64,7 +64,7 @@ const SCRIPTS = {
     ]
   },
   B3: {
-    voice: "en-US-GuyMultilingualNeural",
+    voice: "en_US-lessac-medium",
     rate: "+0%",
     leadSec: 0.20,
     tailSec: 0.45,
@@ -80,7 +80,7 @@ const SCRIPTS = {
     ]
   },
   B4: {
-    voice: "en-US-GuyMultilingualNeural",
+    voice: "en_US-lessac-medium",
     rate: "+0%",
     leadSec: 0.20,
     tailSec: 0.45,
@@ -155,10 +155,10 @@ if (!fs.existsSync(projectPath)) {
 
 let project = jsonFile(projectPath);
 
-// ── Step 2: Write script.json (embedded) + Edge TTS narration ───────────
-console.log('\n--- Step 2: Edge TTS narration ---');
+// ── Step 2: Write script.json (embedded) + Piper TTS narration ──────────
+console.log('\n--- Step 2: Piper TTS narration ---');
 saveJson(scriptPath, SCRIPTS[style]);
-run('node', [EDGE_TTS_NARRATE, scriptPath, absTts]);
+run('python3', [PIPER_NARRATE, scriptPath, absTts]);
 
 const timings = jsonFile(path.join(absTts, 'timings.json'));
 const captions = jsonFile(path.join(absTts, 'captions.json'));

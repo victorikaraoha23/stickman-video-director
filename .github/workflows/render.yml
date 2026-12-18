@@ -36,9 +36,9 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - name: Install Edge TTS
+      - name: Install Piper TTS
         run: |
-          pip install edge-tts
+          pip install piper-tts
       - name: Install ffmpeg
         run: |
           sudo apt-get update -y && sudo apt-get install -y ffmpeg
@@ -46,7 +46,7 @@ jobs:
       - name: Run pipeline for ${{ matrix.style }}
         id: pipeline
         run: |
-          set -ex
+          set -eo pipefail
           STYLE="${{ matrix.style }}"
           case "$STYLE" in
             B1) PROJECT="projects/b1-minimal-line-art" ;;
