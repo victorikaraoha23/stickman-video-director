@@ -32,10 +32,11 @@ jobs:
         working-directory: skills/directing-stickman-videos
         run: npm ci
 
-      - name: Setup Python + Edge TTS
+      - name: Setup Python
         uses: actions/setup-python@v5
         with:
           python-version: '3.11'
+      - name: Install Edge TTS
         run: |
           pip install edge-tts
 
