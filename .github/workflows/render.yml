@@ -43,7 +43,7 @@ jobs:
       - name: Run pipeline for ${{ matrix.style }}
         id: pipeline
         run: |
-          set -e
+          set -ex
           STYLE="${{ matrix.style }}"
           case "$STYLE" in
             B1) PROJECT="projects/b1-minimal-line-art" ;;
@@ -53,10 +53,23 @@ jobs:
           esac
           echo "Project: $PROJECT"
           echo "Style: $STYLE"
-          node scripts/run-pipeline.mjs "$STYLE" "$PROJECT"
+          echo "Files in project dir:"
+          ls -la "$PROJECT/"
+          echo "script.json exists: $(test -f "$PROJECT/script.json" && echo yes || echo no)"
+          echo "project.json exists: $(test -f "$PROJECT/project.json" && echo yes || echo no)"
+          node scripts/run-pipeline.mjs "$STYLE" "$PROJECT" 2>&1 | tee /tmp/pipeline.log
           echo "FILM_PATH=$PROJECT/output/film.mp4" >> "$GITHUB_OUTPUT"
 
+      - name: Upload pipeline log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pipeline-log-${{ matrix.style }}
+          path: /tmp/pipeline.log
+          retention-days: 1
+
       - name: Upload video artifact
+        if: success()
         uses: actions/upload-artifact@v4
         with:
           name: video-${{ matrix.style }}
