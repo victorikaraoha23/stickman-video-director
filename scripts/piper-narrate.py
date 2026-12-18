@@ -13,23 +13,20 @@ Requires: piper-tts (pip install piper-tts) and ffmpeg on PATH.
 import json
 import sys
 import subprocess
+import tempfile
 from pathlib import Path
+
+from piper_tts.download_voices import download_voice
 
 
 def main():
     if len(sys.argv) < 3:
-        print("Usage: piper-narrate.py <script.json> <output_dir> [--model MODEL.onnx]", file=sys.stderr)
+        print("Usage: piper-narrate.py <script.json> <output_dir>", file=sys.stderr)
         sys.exit(1)
 
     script_path = Path(sys.argv[1])
     out_dir = Path(sys.argv[2])
     out_dir.mkdir(parents=True, exist_ok=True)
-
-    model_arg = None
-    if "--model" in sys.argv:
-        idx = sys.argv.index("--model")
-        if idx + 1 < len(sys.argv):
-            model_arg = Path(sys.argv[idx + 1])
 
     spec = json.loads(script_path.read_text(encoding="utf-8"))
     voice = spec.get("voice", "en_US-lessac-medium")
@@ -43,12 +40,26 @@ def main():
 
     full_text = " ".join(str(l.get("text", "")).strip() for l in lines if str(l.get("text", "")).strip())
 
-    # Generate audio with piper CLI (downloads model automatically on first use)
+    # Download voice model automatically (piper_tts downloads from GitHub releases)
+    model_dir = out_dir / "models"
+    model_dir.mkdir(parents=True, exist_ok=True)
+    try:
+        download_voice(voice, model_dir)
+    except Exception as e:
+        print(f"Failed to download Piper voice '{voice}': {e}", file=sys.stderr)
+        sys.exit(1)
+
+    model_path = model_dir / f"{voice}.onnx"
+    if not model_path.exists():
+        print(f"Piper voice model not found: {model_path}", file=sys.stderr)
+        sys.exit(1)
+
+    # Generate audio with piper CLI
     raw_wav = out_dir / "tts_lines" / "narration_raw.wav"
     raw_wav.parent.mkdir(parents=True, exist_ok=True)
 
     result = subprocess.run(
-        ["piper", "--model", voice, "--output_file", str(raw_wav)],
+        ["piper", "--model", str(model_path), "--output_file", str(raw_wav)],
         input=full_text,
         capture_output=True,
         text=True,
