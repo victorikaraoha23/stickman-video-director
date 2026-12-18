@@ -56,10 +56,12 @@ jobs:
           esac
           echo "Project: $PROJECT"
           echo "Style: $STYLE"
-          echo "Files in project dir:"
+          echo "=== All files in repo ==="
+          find . -type f -not -path './.git/*' -not -path './node_modules/*' | sort | head -50
+          echo "=== Files in $PROJECT ==="
           ls -la "$PROJECT/"
-          echo "script.json exists: $(test -f "$PROJECT/script.json" && echo yes || echo no)"
-          echo "project.json exists: $(test -f "$PROJECT/project.json" && echo yes || echo no)"
+          echo "=== script.json exists? ==="
+          test -f "$PROJECT/script.json" && echo "YES" || echo "NO"
           node scripts/run-pipeline.mjs "$STYLE" "$PROJECT" 2>&1 | tee /tmp/pipeline.log
           echo "FILM_PATH=$PROJECT/output/film.mp4" >> "$GITHUB_OUTPUT"
 
