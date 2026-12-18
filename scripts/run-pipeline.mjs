@@ -251,9 +251,9 @@ const checks = {
 const styleChecks = checks[style] || ['typography_captions', 'timing_pacing', 'sound'];
 
 const refIds = {
-  B1: ['b1-ryan-v4'],
-  B2: ['b2-colorful-sleep', 'b2-colorful-phone-weather'],
-  B3: ['b3-tv-night-signal', 'b3-tv-dog'],
+  B1: [{ id: 'b1-ryan-v4' }],
+  B2: [{ id: 'b2-colorful-sleep' }, { id: 'b2-colorful-phone-weather' }],
+  B3: [{ id: 'b3-tv-night-signal' }, { id: 'b3-tv-dog' }],
 };
 
 const review = {
@@ -283,10 +283,10 @@ const review = {
     }],
   },
   baseline_comparisons: (refIds[style] || []).map((refId, i) => ({
-    reference_id: refId,
+    reference_id: refId.id,
     start: 0,
     end: Math.min(report.preview_seconds || 20, 5),
-    observations: [{ time: 0, detail: `Baseline comparison against ${refId}`, evidence_ids: [refId] }]
+    observations: [{ time: 0, detail: `Baseline comparison against ${refId.id}`, evidence_ids: [refId.id] }]
   })),
   shots: project.shots.map((s, i) => ({
     id: s.id,
