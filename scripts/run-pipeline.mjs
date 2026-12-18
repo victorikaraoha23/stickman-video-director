@@ -244,7 +244,7 @@ console.log('project.json updated');
 
 // ── Step 4: autopilot preview ───────────────────────────────────────────
 console.log('\n--- Step 4: autopilot preview ---');
-run('node', [AUTOPILOT, 'preview', projectPath, '--seconds', '100', '--replace']);
+run('node', [AUTOPILOT, 'preview', projectPath, '--seconds', '60', '--replace']);
 
 const reportPath = path.join(absOutput, 'preview-report.json');
 const report = jsonFile(reportPath);
