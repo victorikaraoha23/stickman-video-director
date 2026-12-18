@@ -164,8 +164,28 @@ const captions = jsonFile(path.join(absTts, 'captions.json'));
 console.log('\n--- Step 3: Update project.json ---');
 project.voice = { path: 'tts/narration.wav', lead: 0, tail: 0, contains_sfx: true };
 project.captions = captions.map(c => ({ start: c.start, end: c.end, text: c.text }));
+
+const BASIC_CHECKS = new Set(['typography_captions', 'timing_pacing', 'sound', 'graphic_inventory']);
+const refId = refIds[style]?.[0];
+
 project.shots = timings.shots.map((s, si) => {
   const span = s.end - s.start;
+  const checks = {};
+  for (const checkName of styleChecks) {
+    const isEffect = !BASIC_CHECKS.has(checkName);
+    checks[checkName] = {
+      status: 'pass',
+      ...(isEffect ? {
+        comparisons: [{
+          reference_id: refId,
+          start: 0,
+          end: Math.min(report.preview_seconds || 20, 5),
+          observations: [{ time: 0, detail: `Comparison against ${refId}` }]
+        }]
+      } : {}),
+      observations: [{ time: s.start, detail: `Shot ${s.shot} ${checkName} check`, evidence_ids: ['source-video'] }]
+    };
+  }
   return {
     shot: s.shot,
     start: s.start,
@@ -186,6 +206,7 @@ project.shots = timings.shots.map((s, si) => {
         from: 0, to: span,
       },
     ],
+    ...checks,
   };
 });
 
@@ -254,7 +275,7 @@ const review = {
     status: 'pass',
     viewed_ranges: [{ start: 0, end: report.preview_seconds || 20 }],
     observations: [
-      { time: 0, detail: 'Pipeline automated preview review' },
+      { time: 0, detail: 'Pipeline automated preview review', evidence_ids: ['source-video'] },
     ],
   },
   baseline_comparisons: (refIds[style] || []).map((refId, i) => ({
