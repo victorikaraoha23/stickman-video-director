@@ -223,7 +223,7 @@ project.shots = timings.shots.map((s, si) => {
       },
     ],
     ...checks,
-    ...(style === 'B3' ? { b3_semantics: {} } : {}),
+    ...(style === 'B3' ? { b3_semantics: { events: [{ spoken_meaning: 'establishing shot', contribution: 'sets scene' }], graphics: [{ role: 'actor', status: 'pass', use: 'character introduction' }] } } : {}),
   };
 });
 
