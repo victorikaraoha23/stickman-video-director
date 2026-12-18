@@ -166,6 +166,13 @@ project.voice = { path: 'tts/narration.wav', lead: 0, tail: 0, contains_sfx: tru
 project.captions = captions.map(c => ({ start: c.start, end: c.end, text: c.text }));
 
 const BASIC_CHECKS = new Set(['typography_captions', 'timing_pacing', 'sound', 'graphic_inventory']);
+
+const refIds = {
+  B1: [{ id: 'b1-ryan-v4' }],
+  B2: [{ id: 'b2-colorful-sleep' }, { id: 'b2-colorful-phone-weather' }],
+  B3: [{ id: 'b3-tv-night-signal' }, { id: 'b3-tv-dog' }],
+};
+
 const refId = refIds[style]?.[0];
 
 project.shots = timings.shots.map((s, si) => {
@@ -249,12 +256,6 @@ const checks = {
   B3: ['silhouette_design', 'semantic_action', 'graphic_inventory', 'contact_occlusion', 'composition_editing', 'television_finish', 'typography_captions', 'timing_pacing', 'sound'],
 };
 const styleChecks = checks[style] || ['typography_captions', 'timing_pacing', 'sound'];
-
-const refIds = {
-  B1: [{ id: 'b1-ryan-v4' }],
-  B2: [{ id: 'b2-colorful-sleep' }, { id: 'b2-colorful-phone-weather' }],
-  B3: [{ id: 'b3-tv-night-signal' }, { id: 'b3-tv-dog' }],
-};
 
 const review = {
   schema: 1,
