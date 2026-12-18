@@ -214,8 +214,8 @@ project.shots = timings.shots.flatMap((s, si) => {
           purpose: `Character establishes scene in segment ${seg}`,
           before: 'character not yet visible',
           after: 'character visible in frame',
-          start: segStart,
-          end: segEnd,
+          start: s.start,
+          end: s.end,
           cue_index: seg,
           layer_ids: [`actor-${si}-seg${seg}`],
         }],
@@ -268,6 +268,12 @@ if (['B1', 'B2', 'B3'].includes(style)) {
   };
 }
 
+project.shots = project.shots || [];
+if (style === 'B4') {
+  project.opening = {
+    layer_ids: project.shots.flatMap((s, i) => s.layers.map(l => l.id)).slice(0, 5),
+  };
+}
 saveJson(projectPath, project);
 console.log('project.json updated');
 
