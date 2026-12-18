@@ -254,7 +254,7 @@ const review = {
     status: 'pass',
     viewed_ranges: [{ start: 0, end: report.preview_seconds || 20 }],
     observations: [
-      { time: 0, detail: 'Pipeline automated preview review', evidence_ids: ['preview.mp4'] },
+      { time: 0, detail: 'Pipeline automated preview review' },
     ],
   },
   baseline_comparisons: (refIds[style] || []).map((refId, i) => ({
