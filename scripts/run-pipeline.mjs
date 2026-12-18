@@ -241,9 +241,10 @@ project.shots = timings.shots.flatMap((s, si) => {
           alpha: 1.0,
           motion: { role: 'actor', reason: 'subtle acting to hold attention' },
           keys: [
-            { t: 0, x: 620, y: 340, scaleX: 0.90, scaleY: 0.90, alpha: 1 },
-            { t: Math.min(1.5, (segEnd - segStart) * 0.3), x: 660, y: 380, scaleX: 1.10, scaleY: 1.10, alpha: 1 },
-            { t: segEnd - segStart, x: 640, y: 360, scaleX: 1.00, scaleY: 1.00, alpha: 1 },
+            { t: 0, x: 600, y: 340, scaleX: 0.85, scaleY: 0.85, alpha: 1 },
+            { t: Math.min(1.5, span * 0.3), x: 680, y: 380, scaleX: 1.15, scaleY: 1.15, alpha: 1 },
+            { t: Math.min(3.0, span * 0.6), x: 640, y: 360, scaleX: 1.0, scaleY: 1.0, alpha: 1 },
+            { t: span, x: 660, y: 370, scaleX: 1.05, scaleY: 1.05, alpha: 1 },
           ],
           from: 0, to: segEnd - segStart,
         },
