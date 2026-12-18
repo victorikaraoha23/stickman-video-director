@@ -291,7 +291,7 @@ const review = {
     reference_id: refId,
     start: 0,
     end: Math.min(report.preview_seconds || 20, 5),
-    observations: [{ time: 0, detail: `Baseline comparison against ${refId}`, evidence_ids: [refId] }],
+    observations: [{ time: 0, detail: `Baseline comparison against ${refId}`, evidence_ids: [refId] }]
   })),
   shots: project.shots.map((s, i) => ({
     shot: s.shot,
