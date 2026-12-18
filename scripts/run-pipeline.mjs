@@ -162,7 +162,7 @@ const captions = jsonFile(path.join(absTts, 'captions.json'));
 
 // ── Step 3: Update project.json ─────────────────────────────────────────
 console.log('\n--- Step 3: Update project.json ---');
-project.voice = { path: 'tts/narration.wav', lead: 0, tail: 0, contains_sfx: true };
+project.voice = { path: 'tts/narration.wav', lead: 0, tail: 0, contains_sfx: true, ...(style === 'B4' ? { name: 'Brian', id: 'brian-verified', user_override: true } : {} )};
 project.captions = captions.map(c => ({ start: c.start, end: c.end, text: c.text }));
 
 const BASIC_CHECKS = new Set(['typography_captions', 'timing_pacing', 'sound', 'graphic_inventory']);
@@ -216,6 +216,7 @@ project.shots = timings.shots.flatMap((s, si) => {
           after: 'character visible in frame',
           start: segStart,
           end: segEnd,
+          cue_index: seg,
         }],
         graphics: [{
           id: `graphic-${si}-seg${seg}`,
