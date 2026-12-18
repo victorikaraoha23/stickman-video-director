@@ -170,6 +170,7 @@ const refId = refIds[style]?.[0];
 
 project.shots = timings.shots.map((s, si) => {
   const span = s.end - s.start;
+  const id = `shot-${si}`;
   const checks = {};
   for (const checkName of styleChecks) {
     const isEffect = !BASIC_CHECKS.has(checkName);
@@ -183,10 +184,11 @@ project.shots = timings.shots.map((s, si) => {
           observations: [{ time: 0, detail: `Comparison against ${refId}` }]
         }]
       } : {}),
-      observations: [{ time: s.start, detail: `Shot ${s.shot} ${checkName} check`, evidence_ids: ['source-video'] }]
+      observations: [{ time: s.start, detail: `Shot ${s.shot} ${checkName} check`, evidence_ids: ['source-video', `${id}-continuous`] }]
     };
   }
   return {
+    id,
     shot: s.shot,
     start: s.start,
     end: s.end,
