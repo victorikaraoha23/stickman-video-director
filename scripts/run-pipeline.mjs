@@ -295,10 +295,7 @@ const review = {
     shot: s.shot,
     start: s.start,
     end: s.end,
-    checks: Object.fromEntries(styleChecks.map(c => {
-      const checkObj = s.checks?.[c];
-      return [c, checkObj ? { ...checkObj } : { status: 'pass' }];
-    })),
+    checks: Object.fromEntries(styleChecks.map(c => [c, s[c] || { status: 'pass' }])),
   })),
   blocking_issues: [],
   video_sha256: hashFile(previewMp4),
