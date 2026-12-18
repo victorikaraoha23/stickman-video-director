@@ -37,14 +37,14 @@ const SCRIPTS = {
     leadSec: 0.20,
     tailSec: 0.45,
     lines: [
-      { shot: 1, text: "You sit down to work. You have all day. And somehow, it's 11:59 PM again.", caption: "You sit down to work. You have all day. And somehow, it's 11:59 PM again." },
-      { shot: 2, text: "It's not laziness. Your brain is lying to you about how much time you have left.", caption: "It's not laziness. Your brain is lying to you about how much time you have left." },
-      { shot: 3, text: "Your mind treats future you like a stranger. So today-you pushes the work onto tomorrow-you, who magically has more discipline, more energy, more time.", caption: "Your mind treats future you like a stranger. Today-you pushes work onto tomorrow-you." },
-      { shot: 4, text: "Except tomorrow-you is just today-you with less sleep.", caption: "Except tomorrow-you is just today-you with less sleep." },
-      { shot: 5, text: "Break the lie. Make the first step stupid small. Not write the report. Just open the document.", caption: "Break the lie. Make the first step stupid small. Just open the document." },
-      { shot: 6, text: "One tiny action tricks your brain into starting, and starting is 80 percent of the battle.", caption: "One tiny action tricks your brain into starting. Starting is eighty percent of the battle." },
-      { shot: 7, text: "Stop waiting for motivation. Start before you feel ready. Future-you will thank you.", caption: "Stop waiting for motivation. Start before you feel ready." },
-      { shot: 8, text: "Like and subscribe for more explainers that actually make sense.", caption: "Like and subscribe for more explainers that actually make sense." }
+      { shot: 1, text: "You sit down to work. You have all day.", caption: "You sit down to work." },
+      { shot: 2, text: "And somehow, it's 11:59 PM again.", caption: "And somehow, it's 11:59 PM again." },
+      { shot: 3, text: "It's not laziness. Your brain is lying to you.", caption: "It's not laziness. Your brain is lying." },
+      { shot: 4, text: "Your mind treats future you like a stranger.", caption: "Your mind treats future you like a stranger." },
+      { shot: 5, text: "Make the first step stupid small. Just open the document.", caption: "Make the first step stupid small." },
+      { shot: 6, text: "Starting is eighty percent of the battle.", caption: "Starting is eighty percent." },
+      { shot: 7, text: "Stop waiting for motivation. Start before you feel ready.", caption: "Start before you feel ready." },
+      { shot: 8, text: "Future-you will thank you.", caption: "Future-you will thank you." }
     ]
   },
   B2: {
@@ -53,14 +53,13 @@ const SCRIPTS = {
     leadSec: 0.20,
     tailSec: 0.45,
     lines: [
-      { shot: 1, text: "You lie down, close your eyes, and suddenly your brain wants to talk about every mistake you made in 2014.", caption: "You lie down, close your eyes, and suddenly your brain wants to talk about every mistake you made in 2014." },
-      { shot: 2, text: "Why does your mind get louder the harder you try to sleep?", caption: "Why does your mind get louder the harder you try to sleep?" },
-      { shot: 3, text: "It's not because you have more problems at night. It's because you finally stopped distracting yourself.", caption: "It's not because you have more problems at night. It's because you finally stopped distracting yourself." },
-      { shot: 4, text: "No phone, no noise, no tasks just you and your thoughts.", caption: "No phone, no noise, no tasks just you and your thoughts." },
-      { shot: 5, text: "The fix isn't to silence your mind. It's to give it a small job.", caption: "The fix isn't to silence your mind. It's to give it a small job." },
-      { shot: 6, text: "Name three things that went well today. Breathe for thirty seconds. Let the noise settle on its own.", caption: "Name three things that went well today. Breathe for thirty seconds." },
-      { shot: 7, text: "Sleep isn't a battle you win. It's a door you stop fighting.", caption: "Sleep isn't a battle you win. It's a door you stop fighting." },
-      { shot: 8, text: "Rest well.", caption: "Rest well." }
+      { shot: 1, text: "You lie down. Close your eyes.", caption: "You lie down. Close your eyes." },
+      { shot: 2, text: "Suddenly your brain wants to talk about every mistake.", caption: "Your brain wants to talk." },
+      { shot: 3, text: "Why does your mind get louder at bedtime?", caption: "Why does your mind get louder?" },
+      { shot: 4, text: "It's not more problems. You stopped distracting yourself.", caption: "You stopped distracting yourself." },
+      { shot: 5, text: "Give your mind a small job. Breathe for thirty seconds.", caption: "Give your mind a small job." },
+      { shot: 6, text: "Sleep isn't a battle you win. It's a door you stop fighting.", caption: "Sleep isn't a battle you win." },
+      { shot: 7, text: "Rest well.", caption: "Rest well." }
     ]
   },
   B3: {
@@ -69,14 +68,13 @@ const SCRIPTS = {
     leadSec: 0.20,
     tailSec: 0.45,
     lines: [
-      { shot: 1, text: "You wake up. The house is dark. Except, the living room TV is on. Static. A faint glow.", caption: "You wake up. The house is dark. Except, the living room TV is on." },
-      { shot: 2, text: "You didn't turn it on. No one else is awake.", caption: "You didn't turn it on. No one else is awake." },
-      { shot: 3, text: "Most nights, nothing happens. But sometimes, in the dead air between stations, something leaks through a voice, an image, a signal from nowhere.", caption: "Sometimes, in the dead air between stations, something leaks through." },
-      { shot: 4, text: "Scientists call it atmospheric noise. Engineers call it interference.", caption: "Scientists call it atmospheric noise. Engineers call it interference." },
-      { shot: 5, text: "But at 3 AM, with the volume low and the lights off, it feels like a message.", caption: "But at 3 AM, it feels like a message." },
-      { shot: 6, text: "Next time it happens, don't change the channel. Sit still. Listen.", caption: "Next time it happens, don't change the channel. Sit still. Listen." },
-      { shot: 7, text: "The static might be trying to tell you something.", caption: "The static might be trying to tell you something." },
-      { shot: 8, text: "Stay curious. Stay up late.", caption: "Stay curious. Stay up late." }
+      { shot: 1, text: "You wake up. The house is dark. The TV is on.", caption: "The TV is on." },
+      { shot: 2, text: "You didn't turn it on. No one else is awake.", caption: "You didn't turn it on." },
+      { shot: 3, text: "In the dead air between stations, something leaks through.", caption: "Something leaks through." },
+      { shot: 4, text: "Scientists call it atmospheric noise. Engineers call it interference.", caption: "Scientists call it atmospheric noise." },
+      { shot: 5, text: "At 3 AM, with the volume low, it feels like a message.", caption: "At 3 AM, it feels like a message." },
+      { shot: 6, text: "Don't change the channel. Sit still. Listen.", caption: "Sit still. Listen." },
+      { shot: 7, text: "The static might be trying to tell you something.", caption: "The static might be telling you something." }
     ]
   },
   B4: {
@@ -85,14 +83,13 @@ const SCRIPTS = {
     leadSec: 0.20,
     tailSec: 0.45,
     lines: [
-      { shot: 1, text: "The call comes in at midnight. A woman whispers: Don't send police. If you do, he'll know.", caption: "The call comes in at midnight. Don't send police." },
-      { shot: 2, text: "The rules are written in blood and bureaucracy. Rule one: Never confirm the address out loud.", caption: "Rule one: Never confirm the address out loud." },
-      { shot: 3, text: "Rule two: If the caller asks for a pizza, they're in danger. Rule three: If the line goes dead, assume the worst.", caption: "Rule two: Pizza means danger. Rule three: Dead line means assume the worst." },
-      { shot: 4, text: "Tonight, the caller isn't asking for help. She's giving a warning. Something is in her house.", caption: "Tonight, the caller isn't asking for help. She's giving a warning." },
-      { shot: 5, text: "Something that wears a uniform.", caption: "Something that wears a uniform." },
-      { shot: 6, text: "You pick up the radio. You don't send police. You send everything else.", caption: "You pick up the radio. You don't send police. You send everything else." },
-      { shot: 7, text: "Some rules exist because someone already broke them and didn't survive.", caption: "Some rules exist because someone already broke them and didn't survive." },
-      { shot: 8, text: "Dispatching is trust. Trust is survival.", caption: "Dispatching is trust. Trust is survival." }
+      { shot: 1, text: "The call comes in at midnight. A woman whispers.", caption: "The call comes at midnight." },
+      { shot: 2, text: "Don't send police. If you do, he'll know.", caption: "Don't send police." },
+      { shot: 3, text: "Rule one: Never confirm the address out loud.", caption: "Never confirm the address." },
+      { shot: 4, text: "Something is in her house. Something that wears a uniform.", caption: "Something wears a uniform." },
+      { shot: 5, text: "You pick up the radio. You don't send police.", caption: "You don't send police." },
+      { shot: 6, text: "Some rules exist because someone already broke them.", caption: "Someone already broke them." },
+      { shot: 7, text: "Dispatching is trust. Trust is survival.", caption: "Dispatching is trust." }
     ]
   }
 };
