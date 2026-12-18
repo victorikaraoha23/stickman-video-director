@@ -12,20 +12,8 @@ Requires: piper-tts (pip install piper-tts) and ffmpeg on PATH.
 
 import json
 import sys
-import os
 import subprocess
-import urllib.request
 from pathlib import Path
-
-DEFAULT_MODEL_URL = "https://github.com/rhasspy/piper/releases/download/v0.0.3/en_US-lessac-medium.onnx"
-DEFAULT_MODEL_CONFIG = "https://github.com/rhasspy/piper/releases/download/v0.0.3/en_US-lessac-medium.onnx.json"
-
-
-def download(url, dest):
-    dest.parent.mkdir(parents=True, exist_ok=True)
-    if not dest.exists():
-        print(f"Downloading {url} -> {dest}", file=sys.stderr)
-        urllib.request.urlretrieve(url, dest)
 
 
 def main():
@@ -45,7 +33,6 @@ def main():
 
     spec = json.loads(script_path.read_text(encoding="utf-8"))
     voice = spec.get("voice", "en_US-lessac-medium")
-    rate = spec.get("rate", "+0%")
     lead_sec = float(spec.get("leadSec", 0.20))
     tail_sec = float(spec.get("tailSec", 0.45))
     lines = spec.get("lines", [])
@@ -56,32 +43,19 @@ def main():
 
     full_text = " ".join(str(l.get("text", "")).strip() for l in lines if str(l.get("text", "")).strip())
 
-    # Determine model path
-    model_path = model_arg
-    if model_path is None:
-        model_path = out_dir / "models" / f"{voice}.onnx"
-        config_path = out_dir / "models" / f"{voice}.onnx.json"
-        try:
-            download(DEFAULT_MODEL_URL, model_path)
-            download(DEFAULT_MODEL_CONFIG, config_path)
-        except Exception as e:
-            print(f"Failed to download default Piper model: {e}", file=sys.stderr)
-            print("Please provide --model /path/to/model.onnx", file=sys.stderr)
-            sys.exit(1)
-
-    # Generate audio with Piper
-    raw_wav = out_dir / "tts_lines" / "continuous_raw.wav"
+    # Generate audio with piper CLI (downloads model automatically on first use)
+    raw_wav = out_dir / "tts_lines" / "narration_raw.wav"
     raw_wav.parent.mkdir(parents=True, exist_ok=True)
 
-    cmd = [
-        "piper",
-        "--model", str(model_path),
-        "--output_file", str(raw_wav),
-    ]
-
-    proc = subprocess.run(cmd, input=full_text, capture_output=True, text=True)
-    if proc.returncode != 0:
-        print(f"Piper failed: {proc.stderr}", file=sys.stderr)
+    result = subprocess.run(
+        ["piper", "--model", voice, "--output_file", str(raw_wav)],
+        input=full_text,
+        capture_output=True,
+        text=True,
+    )
+    if result.returncode != 0:
+        print(f"Piper TTS failed: {result.stderr}", file=sys.stderr)
+        print("Try: pip install piper-tts && piper --model en_US-lessac-medium --help", file=sys.stderr)
         sys.exit(1)
 
     # Convert to 48kHz mono PCM WAV (matching edge-tts output format)
