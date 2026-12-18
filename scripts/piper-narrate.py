@@ -170,8 +170,7 @@ def main():
         shots.append({"shot": s["shot"], "start": shot_start, "end": shot_end})
 
     result = {
-        "voice": str(model_path),
-        "rate": rate,
+        "voice": voice,
         "leadSec": lead_sec,
         "tailSec": tail_sec,
         "duration": total_dur,
