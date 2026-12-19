@@ -20,6 +20,8 @@ LONG_LIVE_WEIGHTS = MODEL_ROOT / "longlive"
 
 app = modal.App(APP_NAME)
 
+download_image = modal.Image.debian_slim(python_version="3.10").pip_install("huggingface_hub>=0.28.0")
+
 base = (
     modal.Image.from_registry(
         "nvidia/cuda:12.8.1-cudnn-devel-ubuntu22.04",
@@ -49,7 +51,7 @@ base = (
 )
 
 @app.function(
-    image=base,
+    image=download_image,
     cpu=4,
     memory=16384,
     timeout=7200,
