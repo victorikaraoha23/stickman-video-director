@@ -160,15 +160,19 @@ class LongLiveService:
         from torchvision.io import write_video
 
         prompts = data.get("prompts")
-        duration = int(data.get("duration_seconds", 60))
-        seed = int(data.get("seed", 42))
+        duration = data.get("duration_seconds", 60)
+        seed = data.get("seed", 42)
         if not isinstance(prompts, list) or not 1 <= len(prompts) <= 24:
             raise ValueError("prompts must contain 1–24 scene prompts")
-        if not 10 <= duration <= 180:
-            raise ValueError("duration_seconds must be between 10 and 180")
+        if not isinstance(duration, int) or not 10 <= duration <= 180:
+            raise ValueError("duration_seconds must be an integer between 10 and 180")
+        if not isinstance(seed, int):
+            raise ValueError("seed must be an integer")
         if any(not isinstance(prompt, str) or not prompt.strip() or len(prompt) > 2000 for prompt in prompts):
             raise ValueError("each prompt must contain 1–2000 characters")
+
         request_id = data.get("request_id") or str(uuid.uuid4())
+        uuid.UUID(request_id)
         account_id = os.environ["R2_ACCOUNT_ID"]
         bucket = os.environ["R2_BUCKET_NAME"]
         s3 = boto3.client(
@@ -189,7 +193,7 @@ class LongLiveService:
                 raise
 
         started = time.perf_counter()
-        frames = ((payload.duration_seconds * 16 + 2) // 3) * 3
+        frames = ((duration * 16 + 2) // 3) * 3
         switches = [
             round((frames * i / len(prompts)) / 3) * 3
             for i in range(1, len(prompts))
@@ -198,7 +202,7 @@ class LongLiveService:
         noise = torch.randn([1, frames, 16, 60, 104], device=self.device, dtype=torch.bfloat16)
         video = self.pipeline.inference(
             noise=noise,
-            text_prompts_list=[payload.prompts],
+            text_prompts_list=[prompts],
             switch_frame_indices=switches,
             return_latents=False,
             low_memory=self.low_memory,
@@ -226,11 +230,11 @@ class LongLiveService:
             str(final_path), bucket, object_key,
             ExtraArgs={
                 "ContentType": "video/mp4",
-                "Metadata": {"model": "LongLive-1.3B", "duration-seconds": str(payload.duration_seconds), "fps": "16"},
+                "Metadata": {"model": "LongLive-1.3B", "duration-seconds": str(duration), "fps": "16"},
             },
         )
         return self._result_url(
-            s3, bucket, object_key, request_id, payload.duration_seconds, False,
+            s3, bucket, object_key, request_id, duration, False,
             round(time.perf_counter() - started, 2),
         )
 
@@ -281,20 +285,30 @@ def api():
     @web.post("/v1/generate", status_code=202)
     def submit(payload: dict, x_api_key: str | None = Header(default=None)):
         authenticate(x_api_key)
-        if not 10 <= payload.duration_seconds <= 180:
-            raise HTTPException(status_code=422, detail="duration_seconds must be between 10 and 180.")
-        if not 1 <= len(payload.prompts) <= 24:
+        duration = payload.get("duration_seconds", 60)
+        prompts = payload.get("prompts")
+        seed = payload.get("seed", 42)
+        if not isinstance(duration, int) or not 10 <= duration <= 180:
+            raise HTTPException(status_code=422, detail="duration_seconds must be an integer between 10 and 180.")
+        if not isinstance(prompts, list) or not 1 <= len(prompts) <= 24:
             raise HTTPException(status_code=422, detail="Provide 1–24 scene prompts.")
-        if any(not prompt.strip() or len(prompt) > 2000 for prompt in payload.prompts):
+        if any(not isinstance(prompt, str) or not prompt.strip() or len(prompt) > 2000 for prompt in prompts):
             raise HTTPException(status_code=422, detail="Each prompt must contain 1–2000 characters.")
-        request_id = payload.request_id or str(uuid.uuid4())
+        if not isinstance(seed, int):
+            raise HTTPException(status_code=422, detail="seed must be an integer.")
+        request_id = payload.get("request_id") or str(uuid.uuid4())
         try:
             uuid.UUID(request_id)
         except ValueError:
             raise HTTPException(status_code=422, detail="request_id must be a UUID.")
-        payload.request_id = request_id
-        call = LongLiveService().generate.spawn(payload.model_dump())
-        return {"status": "queued", "request_id": request_id, "job_id": call.object_id, "status_url": f"/v1/jobs/{call.object_id}"}
+        payload["request_id"] = request_id
+        call = LongLiveService().generate.spawn(payload)
+        return {
+            "status": "queued",
+            "request_id": request_id,
+            "job_id": call.object_id,
+            "status_url": f"/v1/jobs/{call.object_id}",
+        }
 
     @web.get("/v1/jobs/{job_id}")
     def get_job(job_id: str, x_api_key: str | None = Header(default=None)):
