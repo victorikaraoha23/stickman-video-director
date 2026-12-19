@@ -20,16 +20,18 @@ Create a Modal Secret named **longlive-runtime** with these variables:
 |---|---|
 | LONGLIVE_API_KEY | A random 32+ character API key |
 | R2_ACCOUNT_ID | Cloudflare account ID |
-| R2_BUCKET_NAME | R2 bucket name |
+| R2_BUCKET_NAME | stickman-video-assets (existing bucket) |
 | R2_ACCESS_KEY_ID | R2 S3 access key ID |
 | R2_SECRET_ACCESS_KEY | R2 S3 secret access key |
 | R2_PUBLIC_BASE_URL | Optional public/custom R2 domain; leave unset to use signed URLs |
 
-Do not commit these values to GitHub.
+Create an R2 S3 API token scoped to Object Read & Write for the stickman-video-assets bucket only. Do not grant account-wide admin permissions. Do not commit these values to GitHub.
 
 ## Deploy
 
 The GitHub Actions workflow deploys this app using Modal's supported CLI. Add repository Actions secrets MODAL_TOKEN_ID and MODAL_TOKEN_SECRET.
+
+Before deploying, create the Modal Secret longlive-runtime with the R2 values above. Create a Modal API token at https://modal.com/settings/tokens, then add its Token ID and Token Secret as GitHub repository Actions secrets named MODAL_TOKEN_ID and MODAL_TOKEN_SECRET at https://github.com/victorikaraoha23/stickman-video-director/settings/secrets/actions.
 
 The workflow first runs the model-download function on CPU to cache approximately 26 GB of weights in the persistent Volume, then deploys the GPU API.
 
@@ -82,3 +84,15 @@ The deployed class is H100, max one container, 120-second idle scale-down. No sc
 - Base model: Wan-AI/Wan2.1-T2V-1.3B.
 
 Check each model card and license before monetized distribution.
+
+
+## n8n
+
+The n8n workflow Vikara LongLive Video Generation has two webhook entry points:
+
+- POST /webhook/longlive/generate accepts a JSON body with prompts, duration_seconds and seed, then returns a queued job ID.
+- GET /webhook/longlive/status?job_id=JOB_ID returns running, completed (including result.video_url), or failed.
+
+After deployment, replace the Modal URL placeholder in both HTTP Request nodes with the deployed Modal API URL. Configure the HTTP Custom Auth credential to send the X-API-Key header with the same value as LONGLIVE_API_KEY in the Modal Secret, then activate the workflow. The result URL is a 24-hour signed R2 URL by default.
+
+The n8n workflow is intentionally just the generation API bridge. Voiceover, subtitles, music, review, and publication stay in downstream n8n stages.
