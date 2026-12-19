@@ -107,6 +107,7 @@ def download_models() -> dict:
 class LongLiveService:
     @modal.enter()
     def load_pipeline(self):
+        load_started = time.perf_counter()
         import sys
         import torch
         import peft
@@ -154,6 +155,7 @@ class LongLiveService:
         self.pipeline.vae.to(device=self.device)
         self.low_memory = True
         DynamicSwapInstaller.install_model(self.pipeline.text_encoder, device=self.device)
+        self.model_load_seconds = round(time.perf_counter() - load_started, 2)
 
     @modal.method()
     def generate(self, data: dict) -> dict:
@@ -189,7 +191,7 @@ class LongLiveService:
 
         try:
             s3.head_object(Bucket=bucket, Key=object_key)
-            return self._result_url(s3, bucket, object_key, request_id, duration, True)
+            return self._result_url(s3, bucket, object_key, request_id, duration, True, model_load_seconds=self.model_load_seconds)
         except Exception as exc:
             status = getattr(exc, "response", {}).get("ResponseMetadata", {}).get("HTTPStatusCode")
             if status not in (403, 404):
@@ -203,6 +205,7 @@ class LongLiveService:
         ]
         torch.manual_seed(seed)
         noise = torch.randn([1, frames, 16, 60, 104], device=self.device, dtype=torch.bfloat16)
+        inference_started = time.perf_counter()
         video = self.pipeline.inference(
             noise=noise,
             text_prompts_list=[prompts],
@@ -210,6 +213,8 @@ class LongLiveService:
             return_latents=False,
             low_memory=self.low_memory,
         )
+        torch.cuda.synchronize()
+        inference_seconds = round(time.perf_counter() - inference_started, 2)
         video_frames = rearrange(video, "b t c h w -> b t h w c")[0] * 255.0
         raw_path = Path("/tmp") / f"{request_id}-raw.mp4"
         final_path = Path("/tmp") / f"{request_id}.mp4"
@@ -239,10 +244,12 @@ class LongLiveService:
         return self._result_url(
             s3, bucket, object_key, request_id, duration, False,
             round(time.perf_counter() - started, 2),
+            model_load_seconds=self.model_load_seconds,
+            inference_seconds=inference_seconds,
         )
 
     @staticmethod
-    def _result_url(s3, bucket, key, request_id, duration, reused, elapsed=None):
+    def _result_url(s3, bucket, key, request_id, duration, reused, elapsed=None, model_load_seconds=None, inference_seconds=None):
         public_base = os.environ.get("R2_PUBLIC_BASE_URL", "").rstrip("/")
         url = f"{public_base}/{key}" if public_base else s3.generate_presigned_url(
             "get_object", Params={"Bucket": bucket, "Key": key}, ExpiresIn=86400
@@ -259,6 +266,8 @@ class LongLiveService:
             "object_key": key,
             "video_url": url,
             "generation_and_upload_seconds": elapsed,
+            "model_load_seconds": model_load_seconds,
+            "inference_seconds": inference_seconds,
             "reused": reused,
         }
 
