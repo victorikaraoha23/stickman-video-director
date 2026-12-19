@@ -33,20 +33,20 @@ jobs:
 
       - name: Validate Modal credentials
         env:
-          MODAL_TOKEN_ID: \${{ secrets.MODAL_TOKEN_ID }}
-          MODAL_TOKEN_SECRET: \${{ secrets.MODAL_TOKEN_SECRET }}
+          MODAL_TOKEN_ID: ${{ secrets.MODAL_TOKEN_ID }}
+          MODAL_TOKEN_SECRET: ${{ secrets.MODAL_TOKEN_SECRET }}
         run: |
           test -n "$MODAL_TOKEN_ID"
           test -n "$MODAL_TOKEN_SECRET"
 
       - name: Download model weights to persistent Volume (CPU)
         env:
-          MODAL_TOKEN_ID: \${{ secrets.MODAL_TOKEN_ID }}
-          MODAL_TOKEN_SECRET: \${{ secrets.MODAL_TOKEN_SECRET }}
+          MODAL_TOKEN_ID: ${{ secrets.MODAL_TOKEN_ID }}
+          MODAL_TOKEN_SECRET: ${{ secrets.MODAL_TOKEN_SECRET }}
         run: modal run modal/longlive_app.py::download_models
 
       - name: Deploy GPU API
         env:
-          MODAL_TOKEN_ID: \${{ secrets.MODAL_TOKEN_ID }}
-          MODAL_TOKEN_SECRET: \${{ secrets.MODAL_TOKEN_SECRET }}
+          MODAL_TOKEN_ID: ${{ secrets.MODAL_TOKEN_ID }}
+          MODAL_TOKEN_SECRET: ${{ secrets.MODAL_TOKEN_SECRET }}
         run: modal deploy modal/longlive_app.py
