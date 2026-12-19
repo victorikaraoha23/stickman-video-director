@@ -109,18 +109,23 @@ class LongLiveService:
     def load_pipeline(self):
         load_started = time.perf_counter()
         import sys
+
+        if not LONG_LIVE_ROOT.is_dir():
+            raise RuntimeError(f"LongLive source directory is missing: {LONG_LIVE_ROOT}")
+        if not (WAN_ROOT / "models_t5_umt5-xxl-enc-bf16.pth").exists():
+            raise RuntimeError("Model weights are missing. Run download_models before deploying the API.")
+
+        # LongLive imports its pipeline and utils as top-level packages. Set the
+        # project working directory and Python path before importing either.
+        os.chdir(LONG_LIVE_ROOT)
+        sys.path.insert(0, str(LONG_LIVE_ROOT))
+
         import torch
         import peft
         from omegaconf import OmegaConf
         from pipeline.interactive_causal_inference import InteractiveCausalInferencePipeline
         from utils.lora_utils import configure_lora_for_model
         from utils.memory import DynamicSwapInstaller
-
-        if not (WAN_ROOT / "models_t5_umt5-xxl-enc-bf16.pth").exists():
-            raise RuntimeError("Model weights are missing. Run download_models before deploying the API.")
-
-        os.chdir(LONG_LIVE_ROOT)
-        sys.path.insert(0, str(LONG_LIVE_ROOT))
         (LONG_LIVE_ROOT / "wan_models").symlink_to(MODEL_ROOT / "wan", target_is_directory=True)
         (LONG_LIVE_ROOT / "longlive_models").symlink_to(LONG_LIVE_WEIGHTS, target_is_directory=True)
 
