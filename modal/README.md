@@ -18,7 +18,6 @@ Create a Modal Secret named **longlive-runtime** with these variables:
 
 | Key | Value |
 |---|---|
-| LONGLIVE_API_KEY | A random 32+ character API key |
 | R2_ACCOUNT_ID | Cloudflare account ID |
 | R2_BUCKET_NAME | stickman-video-assets (existing bucket) |
 | R2_ACCESS_KEY_ID | R2 S3 access key ID |
@@ -31,7 +30,7 @@ Create an R2 S3 API token scoped to Object Read & Write for the stickman-video-a
 
 The GitHub Actions workflow deploys this app using Modal's supported CLI. Add repository Actions secrets MODAL_TOKEN_ID and MODAL_TOKEN_SECRET.
 
-Before deploying, create the Modal Secret longlive-runtime with the R2 values above. Create a Modal API token at https://modal.com/settings/tokens, then add its Token ID and Token Secret as GitHub repository Actions secrets named MODAL_TOKEN_ID and MODAL_TOKEN_SECRET at https://github.com/victorikaraoha23/stickman-video-director/settings/secrets/actions.
+Create two separate Modal Secrets: longlive-runtime contains only R2_ACCOUNT_ID, R2_BUCKET_NAME, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY, and optional R2_PUBLIC_BASE_URL; longlive-api-auth contains only LONGLIVE_API_KEY (a random 32+ character API key). The API container receives only longlive-api-auth, while the GPU worker receives only longlive-runtime. Create a Modal API token at https://modal.com/settings/tokens, then add its Token ID and Token Secret as GitHub repository Actions secrets named MODAL_TOKEN_ID and MODAL_TOKEN_SECRET at https://github.com/victorikaraoha23/stickman-video-director/settings/secrets/actions.
 
 The workflow first runs the model-download function on CPU to cache approximately 26 GB of weights in the persistent Volume, then deploys the GPU API.
 
