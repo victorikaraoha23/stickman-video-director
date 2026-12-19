@@ -306,9 +306,11 @@ def api():
             raise HTTPException(status_code=422, detail="Provide 1–24 scene prompts.")
         if any(not isinstance(prompt, str) or not prompt.strip() or len(prompt) > 2000 for prompt in prompts):
             raise HTTPException(status_code=422, detail="Each prompt must contain 1–2000 characters.")
-        if not isinstance(seed, int):
-            raise HTTPException(status_code=422, detail="seed must be an integer.")
+        if not isinstance(seed, int) or not -(2**63) <= seed < 2**64:
+            raise HTTPException(status_code=422, detail="seed must be a signed 64-bit or unsigned 64-bit integer.")
         request_id = payload.get("request_id") or str(uuid.uuid4())
+        if not isinstance(request_id, str):
+            raise HTTPException(status_code=422, detail="request_id must be a UUID string.")
         try:
             uuid.UUID(request_id)
         except ValueError:
