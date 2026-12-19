@@ -61,7 +61,7 @@ Example JSON body:
     }
 
 Constraints:
-- Duration: 10–180 seconds, divisible by 3.
+- Duration: 10–180 seconds. The service rounds frame count up to the nearest 3-frame model block and returns the actual duration.
 - 1–24 sequential prompts; one prompt creates a continuous take.
 - 16 FPS; scene switches are evenly spaced when multiple prompts are supplied.
 - Output: H.264 MP4, 1280×720, yuv420p, fast-start enabled.
