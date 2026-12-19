@@ -292,7 +292,7 @@ def api():
 
     @web.get("/health")
     def health():
-        return {"status": "ok", "model": "LongLive-1.3B", "gpu": "H100", "mode": "async"}
+        return {"status": "online", "model": "LongLive-1.3B", "gpu": "H100", "model_load": "on-demand", "mode": "async"}
 
     @web.post("/v1/generate", status_code=202)
     def submit(payload: dict, x_api_key: str | None = Header(default=None)):
