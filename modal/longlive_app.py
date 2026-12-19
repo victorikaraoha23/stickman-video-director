@@ -188,7 +188,7 @@ class LongLiveService:
                 raise
 
         started = time.perf_counter()
-        frames = payload.duration_seconds * 16
+        frames = ((payload.duration_seconds * 16 + 2) // 3) * 3
         switches = [
             round((frames * i / len(payload.prompts)) / 3) * 3
             for i in range(1, len(payload.prompts))
@@ -243,7 +243,7 @@ class LongLiveService:
             "status": "completed",
             "request_id": request_id,
             "model": "LongLive-1.3B",
-            "duration_seconds": duration,
+            "duration_seconds": duration,\n            "actual_duration_seconds": round(((duration * 16 + 2) // 3) * 3 / 16, 3),
             "fps": 16,
             "native_resolution": "832x480",
             "output_resolution": "1280x720",
@@ -279,8 +279,8 @@ def api():
     @web.post("/v1/generate", status_code=202)
     def submit(payload: GenerateRequest, x_api_key: str | None = Header(default=None)):
         authenticate(x_api_key)
-        if not 3 <= payload.duration_seconds <= 180 or payload.duration_seconds % 3:
-            raise HTTPException(status_code=422, detail="duration_seconds must be 3–180 and divisible by 3.")
+        if not 10 <= payload.duration_seconds <= 180:
+            raise HTTPException(status_code=422, detail="duration_seconds must be between 10 and 180.")
         if not 1 <= len(payload.prompts) <= 24:
             raise HTTPException(status_code=422, detail="Provide 1–24 scene prompts.")
         if any(not prompt.strip() or len(prompt) > 2000 for prompt in payload.prompts):
