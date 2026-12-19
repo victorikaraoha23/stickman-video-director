@@ -92,6 +92,6 @@ The n8n workflow Vikara LongLive Video Generation has two webhook entry points:
 - POST /webhook/longlive/generate accepts a JSON body with prompts, duration_seconds and seed, then returns a queued job ID.
 - GET /webhook/longlive/status?job_id=JOB_ID returns running, completed (including result.video_url), or failed.
 
-After deployment, replace the Modal URL placeholder in both HTTP Request nodes with the deployed Modal API URL. Create an n8n Header Auth credential with header name X-API-Key and value equal to LONGLIVE_API_KEY, then assign it to both HTTP Request nodes with the same value as LONGLIVE_API_KEY in the Modal Secret, then activate the workflow. The result URL is a 24-hour signed R2 URL by default.
+After deployment, replace the Modal URL placeholder in both HTTP Request nodes with the deployed Modal API URL. Create an n8n Header Auth credential with header name X-API-Key and value equal to LONGLIVE_API_KEY, then assign it to both HTTP Request nodes. Create a second Header Auth credential for the two webhook triggers (for example, header name X-Webhook-Key and a separate random secret) and configure your caller to send it. Both webhook routes require authentication to prevent unauthorized GPU spend. Then activate the workflow. The result URL is a 24-hour signed R2 URL by default.
 
 The n8n workflow is intentionally just the generation API bridge. Voiceover, subtitles, music, review, and publication stay in downstream n8n stages.
