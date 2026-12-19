@@ -6,9 +6,9 @@ import subprocess
 import time
 import uuid
 from pathlib import Path
-from typing import Literal
 
 import modal
+from pydantic import BaseModel
 
 APP_NAME = "vikara-longlive"
 MODEL_VOLUME = modal.Volume.from_name("longlive-model-cache", create_if_missing=True, version=2)
@@ -49,15 +49,11 @@ base = (
     .env({"PYTHONUNBUFFERED": "1", "HF_HOME": "/models/hf-cache"})
 )
 
-from pydantic import BaseModel
-
 class GenerateRequest(BaseModel):
     prompts: list[str]
     duration_seconds: int = 60
     seed: int = 42
     request_id: str | None = None
-    output_profile: Literal["youtube_720p"] = "youtube_720p"
-
 
 @app.function(
     image=base,
@@ -67,6 +63,7 @@ class GenerateRequest(BaseModel):
     volumes={"/models": MODEL_VOLUME},
 )
 def download_models() -> dict:
+    """Download public upstream checkpoints once into a persistent Modal Volume."""
     from huggingface_hub import snapshot_download
 
     wan_required = [
@@ -90,21 +87,14 @@ def download_models() -> dict:
                 "google/**",
             ],
         )
-
     if not all(path.exists() for path in longlive_required):
         snapshot_download(
             repo_id="Efficient-Large-Model/LongLive-1.3B",
             local_dir=str(LONG_LIVE_WEIGHTS),
             allow_patterns=["models/longlive_base.pt", "models/lora.pt"],
         )
-
     MODEL_VOLUME.commit()
-    return {
-        "status": "ready",
-        "wan_model": "Wan-AI/Wan2.1-T2V-1.3B",
-        "longlive_model": "Efficient-Large-Model/LongLive-1.3B",
-        "persistent_volume": "longlive-model-cache",
-    }
+    return {"status": "ready", "volume": "longlive-model-cache", "model_bytes_estimate": 26_000_000_000}
 
 
 @app.cls(
@@ -130,7 +120,7 @@ class LongLiveService:
         from utils.memory import DynamicSwapInstaller
 
         if not (WAN_ROOT / "models_t5_umt5-xxl-enc-bf16.pth").exists():
-            raise RuntimeError("Model weights are missing. Run the download_models Modal function first.")
+            raise RuntimeError("Model weights are missing. Run download_models before deploying the API.")
 
         os.chdir(LONG_LIVE_ROOT)
         sys.path.insert(0, str(LONG_LIVE_ROOT))
@@ -159,10 +149,8 @@ class LongLiveService:
                 is_main_process=True,
             )
             lora_checkpoint = torch.load(self.config.lora_ckpt, map_location="cpu", weights_only=False)
-            if isinstance(lora_checkpoint, dict) and "generator_lora" in lora_checkpoint:
-                peft.set_peft_model_state_dict(self.pipeline.generator.model, lora_checkpoint["generator_lora"])
-            else:
-                peft.set_peft_model_state_dict(self.pipeline.generator.model, lora_checkpoint)
+            lora_state = lora_checkpoint["generator_lora"] if isinstance(lora_checkpoint, dict) and "generator_lora" in lora_checkpoint else lora_checkpoint
+            peft.set_peft_model_state_dict(self.pipeline.generator.model, lora_state)
             self.pipeline.is_lora_enabled = True
 
         self.pipeline = self.pipeline.to(dtype=torch.bfloat16)
@@ -171,135 +159,151 @@ class LongLiveService:
         self.low_memory = True
         DynamicSwapInstaller.install_model(self.pipeline.text_encoder, device=self.device)
 
-    @modal.asgi_app()
-    def web(self):
+    @modal.method()
+    def generate(self, data: dict) -> dict:
         import boto3
         import torch
         from einops import rearrange
-        from fastapi import FastAPI, Header, HTTPException
         from torchvision.io import write_video
 
-        api = FastAPI(title="Vikara LongLive Video Engine", version="1.0.0")
+        payload = GenerateRequest.model_validate(data)
+        request_id = payload.request_id or str(uuid.uuid4())
+        account_id = os.environ["R2_ACCOUNT_ID"]
+        bucket = os.environ["R2_BUCKET_NAME"]
+        s3 = boto3.client(
+            "s3",
+            endpoint_url=f"https://{account_id}.r2.cloudflarestorage.com",
+            region_name="auto",
+            aws_access_key_id=os.environ["R2_ACCESS_KEY_ID"],
+            aws_secret_access_key=os.environ["R2_SECRET_ACCESS_KEY"],
+        )
+        object_key = f"generated/{request_id}.mp4"
 
-        @api.get("/health")
-        def health():
-            return {"status": "ready", "model": "LongLive-1.3B", "gpu": "H100"}
+        try:
+            s3.head_object(Bucket=bucket, Key=object_key)
+            return self._result_url(s3, bucket, object_key, request_id, payload.duration_seconds, True)
+        except Exception as exc:
+            status = getattr(exc, "response", {}).get("ResponseMetadata", {}).get("HTTPStatusCode")
+            if status not in (403, 404):
+                raise
 
-        @api.post("/v1/generate")
-        def generate(payload: GenerateRequest, x_api_key: str | None = Header(default=None)):
-            expected = os.environ.get("LONGLIVE_API_KEY", "")
-            if not expected or not x_api_key or not hmac.compare_digest(x_api_key, expected):
-                raise HTTPException(status_code=401, detail="Invalid API key")
+        started = time.perf_counter()
+        frames = payload.duration_seconds * 16
+        switches = [
+            round((frames * i / len(payload.prompts)) / 3) * 3
+            for i in range(1, len(payload.prompts))
+        ]
+        torch.manual_seed(payload.seed)
+        noise = torch.randn([1, frames, 16, 60, 104], device=self.device, dtype=torch.bfloat16)
+        video = self.pipeline.inference(
+            noise=noise,
+            text_prompts_list=[payload.prompts],
+            switch_frame_indices=switches,
+            return_latents=False,
+            low_memory=self.low_memory,
+        )
+        video_frames = rearrange(video, "b t c h w -> b t h w c")[0] * 255.0
+        raw_path = Path("/tmp") / f"{request_id}-raw.mp4"
+        final_path = Path("/tmp") / f"{request_id}.mp4"
+        write_video(
+            str(raw_path), video_frames.to(torch.uint8).cpu(), fps=16,
+            video_codec="libx264", options={"crf": "20", "preset": "medium"},
+        )
+        del video, video_frames, noise
+        torch.cuda.empty_cache()
 
-            if not 10 <= payload.duration_seconds <= 180 or payload.duration_seconds % 3:
-                raise HTTPException(status_code=422, detail="duration_seconds must be 10–180 and divisible by 3.")
-            if not 1 <= len(payload.prompts) <= 24:
-                raise HTTPException(status_code=422, detail="Provide 1–24 scene prompts.")
-            if any(not p.strip() or len(p) > 2000 for p in payload.prompts):
-                raise HTTPException(status_code=422, detail="Each prompt must contain 1–2000 characters.")
+        subprocess.run(
+            [
+                "ffmpeg", "-y", "-i", str(raw_path),
+                "-vf", "scale=1280:720:force_original_aspect_ratio=increase,crop=1280:720",
+                "-c:v", "libx264", "-preset", "veryfast", "-crf", "22",
+                "-pix_fmt", "yuv420p", "-movflags", "+faststart", str(final_path),
+            ],
+            check=True, capture_output=True, text=True,
+        )
+        s3.upload_file(
+            str(final_path), bucket, object_key,
+            ExtraArgs={
+                "ContentType": "video/mp4",
+                "Metadata": {"model": "LongLive-1.3B", "duration-seconds": str(payload.duration_seconds), "fps": "16"},
+            },
+        )
+        return self._result_url(
+            s3, bucket, object_key, request_id, payload.duration_seconds, False,
+            round(time.perf_counter() - started, 2),
+        )
 
-            request_id = payload.request_id or str(uuid.uuid4())
-            try:
-                uuid.UUID(request_id)
-            except ValueError:
-                raise HTTPException(status_code=422, detail="request_id must be a UUID.")
-
-            account_id = os.environ.get("R2_ACCOUNT_ID", "")
-            bucket = os.environ.get("R2_BUCKET_NAME", "")
-            access_key = os.environ.get("R2_ACCESS_KEY_ID", "")
-            secret_key = os.environ.get("R2_SECRET_ACCESS_KEY", "")
-            if not all([account_id, bucket, access_key, secret_key]):
-                raise HTTPException(status_code=503, detail="R2 credentials are not configured in Modal secret longlive-runtime.")
-
-            s3 = boto3.client(
-                "s3",
-                endpoint_url=f"https://{account_id}.r2.cloudflarestorage.com",
-                region_name="auto",
-                aws_access_key_id=access_key,
-                aws_secret_access_key=secret_key,
-            )
-            object_key = f"generated/{request_id}.mp4"
-
-            try:
-                s3.head_object(Bucket=bucket, Key=object_key)
-                return {
-                    "status": "completed",
-                    "request_id": request_id,
-                    "object_key": object_key,
-                    "video_url": _video_url(s3, bucket, object_key),
-                    "reused": True,
-                }
-            except Exception as exc:
-                code = getattr(exc, "response", {}).get("ResponseMetadata", {}).get("HTTPStatusCode")
-                if code not in (404, 403):
-                    raise
-
-            started = time.perf_counter()
-            frames = payload.duration_seconds * 16
-            switches = [
-                round((frames * i / len(payload.prompts)) / 3) * 3
-                for i in range(1, len(payload.prompts))
-            ]
-            torch.manual_seed(payload.seed)
-            noise = torch.randn([1, frames, 16, 60, 104], device=self.device, dtype=torch.bfloat16)
-            video = self.pipeline.inference(
-                noise=noise,
-                text_prompts_list=[payload.prompts],
-                switch_frame_indices=switches,
-                return_latents=False,
-                low_memory=self.low_memory,
-            )
-            video_frames = rearrange(video, "b t c h w -> b t h w c")[0] * 255.0
-            raw_path = Path("/tmp") / f"{request_id}-raw.mp4"
-            final_path = Path("/tmp") / f"{request_id}.mp4"
-            write_video(
-                str(raw_path), video_frames.to(torch.uint8).cpu(), fps=16,
-                video_codec="h264", options={"crf": "20", "preset": "medium"},
-            )
-            del video, video_frames, noise
-            torch.cuda.empty_cache()
-
-            subprocess.run(
-                [
-                    "ffmpeg", "-y", "-i", str(raw_path),
-                    "-vf", "scale=1280:720:force_original_aspect_ratio=increase,crop=1280:720",
-                    "-c:v", "libx264", "-preset", "veryfast", "-crf", "22",
-                    "-pix_fmt", "yuv420p", "-movflags", "+faststart", str(final_path),
-                ],
-                check=True, capture_output=True, text=True,
-            )
-            s3.upload_file(
-                str(final_path), bucket, object_key,
-                ExtraArgs={
-                    "ContentType": "video/mp4",
-                    "Metadata": {"model": "LongLive-1.3B", "duration-seconds": str(payload.duration_seconds), "fps": "16"},
-                },
-            )
-            elapsed = round(time.perf_counter() - started, 2)
-            public_base = os.environ.get("R2_PUBLIC_BASE_URL", "").rstrip("/")
-            result_url = f"{public_base}/{object_key}" if public_base else _video_url(s3, bucket, object_key)
-            return {
-                "status": "completed",
-                "request_id": request_id,
-                "model": "LongLive-1.3B",
-                "duration_seconds": payload.duration_seconds,
-                "fps": 16,
-                "native_resolution": "832x480",
-                "output_resolution": "1280x720",
-                "object_key": object_key,
-                "video_url": result_url,
-                "generation_and_upload_seconds": elapsed,
-                "reused": False,
-            }
-
-        def _video_url(client, bucket_name, key):
-            return client.generate_presigned_url(
-                "get_object", Params={"Bucket": bucket_name, "Key": key}, ExpiresIn=86400
-            )
-
-        return api
+    @staticmethod
+    def _result_url(s3, bucket, key, request_id, duration, reused, elapsed=None):
+        public_base = os.environ.get("R2_PUBLIC_BASE_URL", "").rstrip("/")
+        url = f"{public_base}/{key}" if public_base else s3.generate_presigned_url(
+            "get_object", Params={"Bucket": bucket, "Key": key}, ExpiresIn=86400
+        )
+        return {
+            "status": "completed",
+            "request_id": request_id,
+            "model": "LongLive-1.3B",
+            "duration_seconds": duration,
+            "fps": 16,
+            "native_resolution": "832x480",
+            "output_resolution": "1280x720",
+            "object_key": key,
+            "video_url": url,
+            "generation_and_upload_seconds": elapsed,
+            "reused": reused,
+        }
 
 
-@app.local_entrypoint()
-def download():
-    print(download_models.remote())
+@app.function(
+    image=base,
+    cpu=2,
+    memory=4096,
+    timeout=3600,
+    secrets=[RUNTIME_SECRET],
+)
+@modal.asgi_app()
+def api():
+    from fastapi import FastAPI, Header, HTTPException
+
+    web = FastAPI(title="Vikara LongLive Video Engine", version="1.0.0")
+
+    def authenticate(key: str | None):
+        expected = os.environ.get("LONGLIVE_API_KEY", "")
+        if not expected or not key or not hmac.compare_digest(key, expected):
+            raise HTTPException(status_code=401, detail="Invalid API key")
+
+    @web.get("/health")
+    def health():
+        return {"status": "ok", "model": "LongLive-1.3B", "gpu": "H100", "mode": "async"}
+
+    @web.post("/v1/generate", status_code=202)
+    def submit(payload: GenerateRequest, x_api_key: str | None = Header(default=None)):
+        authenticate(x_api_key)
+        if not 3 <= payload.duration_seconds <= 180 or payload.duration_seconds % 3:
+            raise HTTPException(status_code=422, detail="duration_seconds must be 3–180 and divisible by 3.")
+        if not 1 <= len(payload.prompts) <= 24:
+            raise HTTPException(status_code=422, detail="Provide 1–24 scene prompts.")
+        if any(not prompt.strip() or len(prompt) > 2000 for prompt in payload.prompts):
+            raise HTTPException(status_code=422, detail="Each prompt must contain 1–2000 characters.")
+        request_id = payload.request_id or str(uuid.uuid4())
+        try:
+            uuid.UUID(request_id)
+        except ValueError:
+            raise HTTPException(status_code=422, detail="request_id must be a UUID.")
+        payload.request_id = request_id
+        call = LongLiveService().generate.spawn(payload.model_dump())
+        return {"status": "queued", "request_id": request_id, "job_id": call.object_id, "status_url": f"/v1/jobs/{call.object_id}"}
+
+    @web.get("/v1/jobs/{job_id}")
+    def get_job(job_id: str, x_api_key: str | None = Header(default=None)):
+        authenticate(x_api_key)
+        try:
+            call = modal.FunctionCall.from_id(job_id)
+            result = call.get(timeout=0)
+            return {"status": "completed", "job_id": job_id, "result": result}
+        except TimeoutError:
+            return {"status": "running", "job_id": job_id}
+        except Exception as exc:
+            return {"status": "failed", "job_id": job_id, "error": str(exc)[:500]}
+
+    return web
