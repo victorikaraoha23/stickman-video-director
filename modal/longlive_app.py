@@ -12,6 +12,7 @@ import modal
 APP_NAME = "vikara-longlive"
 MODEL_VOLUME = modal.Volume.from_name("longlive-model-cache", create_if_missing=True, version=2)
 RUNTIME_SECRET = modal.Secret.from_name("longlive-runtime")
+API_SECRET = modal.Secret.from_name("longlive-api-auth")
 LONG_LIVE_COMMIT = "f17d764fa477d70f1f2b36ac3716110112541254"
 LONG_LIVE_ROOT = Path("/opt/LongLive/LongLive1.0")
 MODEL_ROOT = Path("/models")
@@ -267,7 +268,7 @@ class LongLiveService:
     cpu=2,
     memory=4096,
     timeout=3600,
-    secrets=[RUNTIME_SECRET],
+    secrets=[API_SECRET],
 )
 @modal.asgi_app()
 def api():
