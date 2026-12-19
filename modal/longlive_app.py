@@ -8,7 +8,6 @@ import uuid
 from pathlib import Path
 
 import modal
-from pydantic import BaseModel
 
 APP_NAME = "vikara-longlive"
 MODEL_VOLUME = modal.Volume.from_name("longlive-model-cache", create_if_missing=True, version=2)
@@ -48,12 +47,6 @@ base = (
     )
     .env({"PYTHONUNBUFFERED": "1", "HF_HOME": "/models/hf-cache"})
 )
-
-class GenerateRequest(BaseModel):
-    prompts: list[str]
-    duration_seconds: int = 60
-    seed: int = 42
-    request_id: str | None = None
 
 @app.function(
     image=base,
@@ -166,8 +159,16 @@ class LongLiveService:
         from einops import rearrange
         from torchvision.io import write_video
 
-        payload = GenerateRequest.model_validate(data)
-        request_id = payload.request_id or str(uuid.uuid4())
+        prompts = data.get("prompts")
+        duration = int(data.get("duration_seconds", 60))
+        seed = int(data.get("seed", 42))
+        if not isinstance(prompts, list) or not 1 <= len(prompts) <= 24:
+            raise ValueError("prompts must contain 1–24 scene prompts")
+        if not 10 <= duration <= 180:
+            raise ValueError("duration_seconds must be between 10 and 180")
+        if any(not isinstance(prompt, str) or not prompt.strip() or len(prompt) > 2000 for prompt in prompts):
+            raise ValueError("each prompt must contain 1–2000 characters")
+        request_id = data.get("request_id") or str(uuid.uuid4())
         account_id = os.environ["R2_ACCOUNT_ID"]
         bucket = os.environ["R2_BUCKET_NAME"]
         s3 = boto3.client(
@@ -181,7 +182,7 @@ class LongLiveService:
 
         try:
             s3.head_object(Bucket=bucket, Key=object_key)
-            return self._result_url(s3, bucket, object_key, request_id, payload.duration_seconds, True)
+            return self._result_url(s3, bucket, object_key, request_id, duration, True)
         except Exception as exc:
             status = getattr(exc, "response", {}).get("ResponseMetadata", {}).get("HTTPStatusCode")
             if status not in (403, 404):
@@ -190,10 +191,10 @@ class LongLiveService:
         started = time.perf_counter()
         frames = ((payload.duration_seconds * 16 + 2) // 3) * 3
         switches = [
-            round((frames * i / len(payload.prompts)) / 3) * 3
-            for i in range(1, len(payload.prompts))
+            round((frames * i / len(prompts)) / 3) * 3
+            for i in range(1, len(prompts))
         ]
-        torch.manual_seed(payload.seed)
+        torch.manual_seed(seed)
         noise = torch.randn([1, frames, 16, 60, 104], device=self.device, dtype=torch.bfloat16)
         video = self.pipeline.inference(
             noise=noise,
@@ -278,7 +279,7 @@ def api():
         return {"status": "ok", "model": "LongLive-1.3B", "gpu": "H100", "mode": "async"}
 
     @web.post("/v1/generate", status_code=202)
-    def submit(payload: GenerateRequest, x_api_key: str | None = Header(default=None)):
+    def submit(payload: dict, x_api_key: str | None = Header(default=None)):
         authenticate(x_api_key)
         if not 10 <= payload.duration_seconds <= 180:
             raise HTTPException(status_code=422, detail="duration_seconds must be between 10 and 180.")
