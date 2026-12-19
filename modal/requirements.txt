@@ -1,0 +1,22 @@
+# Runtime dependencies for LongLive 1.0 inference on CUDA 12.8 / PyTorch 2.8.
+# The Modal image installs the exact torch/torchvision CUDA wheels separately.
+diffusers==0.31.0
+transformers>=4.49.0
+tokenizers>=0.20.3
+accelerate>=1.1.1
+tqdm
+imageio
+easydict
+ftfy
+imageio-ffmpeg
+omegaconf
+einops
+av==13.1.0
+sentencepiece
+pydantic==2.10.6
+peft
+huggingface_hub>=0.28.0
+boto3
+fastapi>=0.115
+numpy<2
+flash-attn==2.7.4.post1
